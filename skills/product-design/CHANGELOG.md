@@ -8,6 +8,15 @@ Releases are tagged `product-design--vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed
+
+- Every skill now says which discovery files your project commits and which are working material, so only what a later session needs stays in your repository.
+  - Kept and committed: the product brief, the UX specification and the implementation handoff, with the refined prototype and notes the handoff cites. They stay until engineering has imported them into its own specification, and can then be removed.
+  - Working material: the discovery index, the direction briefs and their comparison, and the direction sketches with their notes. They go in an untracked folder your project ignores, or outside the repository.
+  - Your design home is long-lived and stays committed.
+- `guiding-product-discovery` and `exploring-visual-directions`: a rejected direction worth remembering, and the reason it lost, go into a decision record in your project's decision log, or wherever your project records decisions. The rejected direction's files are no longer kept for the sake of its reasons.
+- `preparing-implementation-handoffs` links the handoff only to files your project keeps, and names a rejected direction by its decision record.
+
 ## [0.4.0] - 2026-11-08
 
 ### Added

@@ -34,4 +34,6 @@ Return the briefs and a rendering task for three independent offline HTML sketch
 
 Recommend a direction provisionally with concrete reasons. Final direction selection should use rendered sketches, including their typography and spacing: at narrow and wide sizes for a responsive page, or at real scale in each placement for a native surface. If the user combines elements, specify the resulting composition and tokens instead of handing on an ambiguous “mix A and B.” Record user approval or delegated decisions accurately.
 
+The direction briefs and their comparison are working material for this decision: keep them in an untracked folder that the project ignores, or outside the repository, because they go stale once a direction is chosen. The chosen direction lives on in the refined prototype and the handoff. When a rejected direction and its reason would help a future decision, record both in a decision record, in the project's decision log or wherever the project records decisions; then the rejected direction's files can go.
+
 Do not require fresh alternatives when an existing direction is already approved. Revisit only decisions affected by new evidence or requested changes. Without file access, provide complete copyable briefs and say that no files were written.

@@ -30,4 +30,6 @@ Walk through a concrete task from entry to result and recovery. Check every visi
 
 Return the UX specification, unresolved behavior choices, and the scenes/content that visual sketches must share. If the flow reveals a scope change, identify the affected requirement and ask for that decision rather than hiding the change in a screen design. Treat provisional behavior as provisional.
 
+The UX specification is a file the project commits, in its existing artifact location, because visual design, prototypes and engineering read it in later sessions. It stays until engineering has imported it into its own specification, and can then be removed. Notes that served only the modelling go in a folder the project ignores, or outside the repository.
+
 When file access is unavailable, return the complete specification as Markdown and explain that nothing was written. This skill works independently and does not authorize building the application.
