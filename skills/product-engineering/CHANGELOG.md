@@ -8,6 +8,8 @@ Releases are tagged `product-engineering--vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
 ### Added
 
 - The loop now ends every work item that has a planning folder with a close-out. Once every other pull request of the work item has merged, one docs-only pull request on `docs/<work-item-slug>-close-out` removes the work item's folder (`docs/product-engineering/<work-item-slug>/` by default, or wherever your project keeps specs), so later sessions no longer search and read the spec, roadmap and plans of finished work. Before it removes anything, it checks that every consequential decision is a record in your decision log, or in the place you named when the project has none, that what the work item learned about verifying your project is in `verification-profile.md`, and that deferred findings and follow-ups are issues. What has no home moves in the same pull request, or the folder stays and the finish report says why. `verification-profile.md` stays. A quick fix has no folder and no close-out.
@@ -61,7 +63,8 @@ Releases are tagged `product-engineering--vX.Y.Z`.
   - `reviewing-code-changes` runs a quick intent review before the PR and a five-lens review (architecture, security, conventions and idioms, efficiency, intent) on it.
   - `shipping-pull-requests` opens one PR per slice, marks it for human or agent review, and merges agent-reviewed PRs only when checks pass on the reviewed head and you authorized it.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.2.1...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.3.0...HEAD
+[0.3.0]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.2.1...product-engineering--v0.3.0
 [0.2.1]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.2.0...product-engineering--v0.2.1
 [0.2.0]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.1.0...product-engineering--v0.2.0
 [0.1.0]: https://github.com/theultimate-dev/skills/releases/tag/product-engineering--v0.1.0

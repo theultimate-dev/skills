@@ -8,6 +8,8 @@ Releases are tagged `product-design--vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-29
+
 ### Changed
 
 - Every skill now says which discovery files your project commits and which are working material, so only what a later session needs stays in your repository.
@@ -86,7 +88,8 @@ Releases are tagged `product-design--vX.Y.Z`.
 
 - Six stack-neutral skills for guided discovery, product briefs, UX flows, visual direction exploration, offline HTML prototypes, and product/design handoffs. Includes copyable templates, fictional worked examples, typography and spacing guidance, and checkpoints for user decisions.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/product-design--v0.4.0...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/product-design--v0.4.1...HEAD
+[0.4.1]: https://github.com/theultimate-dev/skills/compare/product-design--v0.4.0...product-design--v0.4.1
 [0.4.0]: https://github.com/theultimate-dev/skills/compare/product-design--v0.3.0...product-design--v0.4.0
 [0.3.0]: https://github.com/theultimate-dev/skills/compare/product-design--v0.2.0...product-design--v0.3.0
 [0.2.0]: https://github.com/theultimate-dev/skills/compare/product-design--v0.1.0...product-design--v0.2.0
