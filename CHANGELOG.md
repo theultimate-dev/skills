@@ -18,6 +18,14 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+### Added
+
+- Decision record [0023](decisions/0023-keep-what-later-sessions-need.md): a file stays in the repository only while a person or an agent needs it in a later session. It records why the plugins commit a work item's planning files only while the work item is open and then close it out, keep bets and architecture studies, commit research only where a file that stays cites it or it records a verdict, and keep briefs, findings, reviews and drafts out of git. It supersedes decisions 0009 and 0014 in part and adds to 0013, 0020 and 0022, which stay unchanged.
+
+### Changed
+
+- `AGENTS.md` now says which files this repository keeps: decision records, evaluations, the verification profile and the folder of a work item that is still open. Working notes stay in the ignored `specifications/`, and a finished work item's folder is removed when the work item closes out.
+
 ## [0.6.0] - 2026-11-18
 
 ### Added
