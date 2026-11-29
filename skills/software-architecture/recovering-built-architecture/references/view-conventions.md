@@ -37,6 +37,14 @@ The architecture folder is the one folder this format writes into. Every path ca
 
 Write files; never commit them. The person reviews the views and studies and commits them, because a view is a claim about their system and they answer for it. Say in your report which files you wrote or changed, so they can review exactly those.
 
+### Working material stays outside the folder
+
+A study is self-contained: what it rests on is in its own sections, its sources in Prior art where the study has one, its evidence in its traces and tables, and the attempt to break it in Falsification pass. A later session reads the study and needs nothing beside it.
+
+Everything that served only the run stays outside the architecture folder and uncommitted: a brief you gave another agent, a checker's findings, a review of the study, your working notes, and a report you saved to a file. The page builder embeds every Markdown file under the architecture folder, and a later session reads whatever sits there as part of the study, so a note left there becomes a claim nobody checked. Keep working material in an untracked folder that the project ignores, outside the architecture folder: take its name from the project's instructions, and confirm it with `git check-ignore -q <folder>` where a shell is available. When the project ignores no such folder, use a folder outside the repository. What the run learned that a later reader needs goes into the study: a source into Prior art, what the checker broke into Falsification pass.
+
+A report saved for a gate that the person answers in a later session, such as the pick of an options study or the answer to a simplification study, has to last until that answer, so a temporary folder is not enough for it. Save it in the ignored working folder, or, when the project ignores none, in a folder outside the repository that is kept between sessions, and give its path in your report. Once the person answers, the study, and the standing views where they change, record the outcome, and the saved report can be deleted.
+
 ### The tree
 
 When you create the folder yourself, it holds:
@@ -547,4 +555,5 @@ From a study, the link target reaches the page two folders up, with the same two
 - Status is `built` or `planned` on a standing view, and `proposed` appears only under `studies/`. Verified is there only if you checked the view against the code just now.
 - The diagram is one of the six types, labels are quoted as the quoting table says, flowcharts end with the whole palette block and `class` lines, and the view has at most 15 elements.
 - The index lists the view or study, and links resolve.
+- The architecture folder holds only the index, the page, the views and the studies: working notes, briefs, a checker's findings and saved reports are in the working folder outside it.
 - The built page is rebuilt as your skill's instructions say, or your report says it is out of date.

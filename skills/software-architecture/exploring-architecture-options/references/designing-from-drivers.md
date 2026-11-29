@@ -98,7 +98,7 @@ Trace every priority scenario through every option, in the same order, element b
 3. Where the measure is spent (time, a count, places a change must touch) and where it could fail.
 4. What differs from the trace through the current system, and from the other options.
 
-Cite a path for every built element on the path, and an assumption id or a prior-art source for every proposed one. Keep the working notes short; put a trace in the study only where it decides the matrix, as a few lines under the option.
+Cite a path for every built element on the path, and an assumption id or a prior-art source for every proposed one. Keep the working notes short, in a folder the project ignores outside the architecture folder, or outside the repository, so the page and a later session never read them as part of the study. Put a trace in the study only where it decides the matrix, as a few lines under the option.
 
 Three traces are easy to forget:
 

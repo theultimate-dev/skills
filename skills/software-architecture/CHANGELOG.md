@@ -8,6 +8,12 @@ Releases are tagged `software-architecture--vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed
+
+- Your architecture folder now holds only what a later session needs: the index, the page, the standing views and the studies. Every skill keeps its working material outside the folder and uncommitted: working notes, briefs given to another agent, the falsification pass's raw findings, and reports saved to a file. It goes in an untracked folder your project ignores, named from your project's instructions, or in a folder outside the repository when your project ignores none. The page embeds every Markdown file under the folder, so a note left there would show up as part of a study.
+- A study is self-contained: what it rests on sits in its own sections, such as the sources in an options study's Prior art and the attempt to break it in Falsification pass, so a later session reads the study alone.
+- `exploring-architecture-options` and `simplifying-system-architecture`: when your pick or your answer may come in a later session and the report is saved to a file, it is saved in the ignored working folder, so it lasts until you answer and is never committed. Once you have the updated report, the study holds your answer and the saved report can be deleted.
+
 ## [0.1.0] - 2026-11-18
 
 ### Added
