@@ -6,7 +6,7 @@ Spec: `spec.md` · Track: [feature | new app | refactor | bugfix] · Approved at
 
 ## Autonomy contract
 
-The user's own words, quoted. The agent never edits this section, and quotes its authorization lines verbatim on resume and before any merge. A change is appended under "Changes" with its date and the user's new words, in the main checkout; `implementing-plans` commits it with the next PR slice. An unanswered field means not authorized. Use the narrowest reading of the user's words: a slice not clearly covered stays `human`. Push does not imply force-push.
+The user's own words, quoted. The agent never edits this section, and quotes its authorization lines verbatim on resume and before any merge. A change is appended under "Changes" with its date and the user's new words, in the main checkout; `implementing-plans` commits it with the next PR slice, or, when that is the close-out, the close-out's PR body records it. An unanswered field means not authorized. Use the narrowest reading of the user's words: a slice not clearly covered stays `human`. Push does not imply force-push.
 
 Detected on [YYYY-MM-DD]:
 - Host: [GitHub via `gh` | GitLab via `glab` | other], repository [owner/repo] [new app only: created by the user | created by the agent: "[user's words]"]
@@ -47,7 +47,8 @@ Changes:
 - Critical path: [01-p1, 01-p2, 02-p1]
 - `human` slices and when they open: [01-p1 first, so its review runs while 01-p2 is built]
 - Shared files and their owning slice: [lockfile: 01-p2; schema: 01-p1]
-- Planning files: `implementing-plans` commits `spec.md`, `roadmap.md`, a new or changed `verification-profile.md`, the plan file and any decision record written at G2 with [first slice]; each later plan's first slice commits its own plan file
+- Planning files: `implementing-plans` commits `spec.md`, `roadmap.md`, a new or changed `verification-profile.md`, the plan file and any decision record written at G2 with [first slice]; each later plan's first slice commits its own plan file; the close-out removes this folder, and the decision records and the profile stay
+- Close-out, the last slice: `docs/[work-item-slug]-close-out`, docs-only, predicted `agent`. After every other slice has merged [on a bet: and the context side has closed the bet], it removes [this work item's folder: `docs/product-engineering/[work-item-slug]/` by default] once the decisions, verification knowledge and follow-ups in it have a home outside it. Its merge gate reads this contract from the base
 - "How to verify" pointer in AGENTS.md or CLAUDE.md: [in Plan 0 | its own `human` PR slice: [slice] | not requested]
 
 ## Decisions

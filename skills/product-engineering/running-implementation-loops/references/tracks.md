@@ -31,13 +31,15 @@ Classify from the request and a short look at the code it names. A two-minute re
 
 When two tracks stay plausible, take the larger one. Its extra gate costs one question; a missed gate costs rework.
 
+Every track that writes a work-item folder ends with the close-out: once every other slice has merged, one docs-only PR removes the work item's folder (`docs/product-engineering/<work-item-slug>/` by default), after checking that the decisions, verification knowledge and follow-ups a later session needs have a home outside it: the decision log or the durable home the user named, the verification profile, and issues. A quick fix writes no folder, and a spike's `spike.md` never reaches the base, so neither has a close-out. See [loop and recovery](loop-and-recovery.md).
+
 A bet from a product context repository is a `feature`, or a `new app` when there is no codebase; never a quick fix, bugfix, small change, refactor or spike, even when it turns out smaller than its appetite. See [upstream bets](upstream-bets.md).
 
 ## Quick fix
 
 - **Signals:** a known location, no behavior decision, at most one AC. The request says what to change.
 - **Gates:** none. Ask the authorization question at intake. When no `verification-profile.md` exists, find the start command first, then ask which environment is allowed, and how to start the app only when no start command was found.
-- **Artifacts:** no `spec.md` and no roadmap. The intent, the check and the autonomy contract go in the PR body, where the contract counts only under the edit-history rule at the end of this file.
+- **Artifacts:** no `spec.md` and no roadmap, so no close-out. The intent, the check and the autonomy contract go in the PR body, where the contract counts only under the edit-history rule at the end of this file.
 - **Branch:** the project's naming; the default is `<type>/<work-item-slug>`.
 - **Path:** 0 → 5 → 6 → 8 → 9 → 10. No quick review: the full review on the PR covers it, with the lenses scaled to the diff.
 
@@ -56,15 +58,16 @@ A bet from a product context repository is a `feature`, or a `new app` when ther
 - **Gates:** G1 is skipped when the report gives repro steps and the expected result, and the repro reproduces on the base; the short spec says `Status: agreed (G1 skipped: repro reproduced at <short-sha>)`. A repro that does not reproduce is a high-impact unknown: ask for the missing condition. When stored data is now wrong, ask whether repairing it is in scope; an in-scope backfill is its own `human` slice and goes to G4. G2 runs only when the fix options differ in behavior, risk or reach, such as patching one endpoint versus fixing a helper three endpoints share; otherwise the fix is one line under Approach. The repro is AC1 and the first G3 row, and it must fail on the base for the reported reason. Present what the bugfix needs in one message, with the authorization question.
 - **Artifacts:** a short `spec.md` (Problem with the repro, expected versus actual and blast radius; R1; AC1; the Approach line; the Verification rows; a `## Plan` heading holding only the autonomy contract from the intake answer). No roadmap. A fix that needs more than one PR slice goes to G4 for a roadmap.
 - **Branch:** default `fix/<work-item-slug>`.
-- **Path:** 0 → short spec → 5 with the failing check first → 6 → 7 → 8 → 9 → 10.
+- **Path:** 0 → short spec → 5 with the failing check first → 6 → 7 → 8 → 9 → 10 → the close-out.
 
 **Example.** "`GET /api/products?page=2` repeats the last product of page 1. Steps: seed 25 products, request pages 1 and 2 with the default page size of 20."
 
 1. **Stage 0.** The handler in `src/api/products/list.ts` computes the offset as `(page - 1) * size - 1`. The repro reproduces on the base at `b71e0d4`: 24 distinct products. Bugfix, one sensible fix, no damaged data.
-2. **One message.** The short spec at `docs/product-engineering/products-pagination-overlap/spec.md`, with `Status: agreed (G1 skipped: repro reproduced at b71e0d4)` and AC1 (R1): "Following the repro, pages 1 and 2 return 25 distinct products, 20 on page 1 and 5 on page 2." Approach: "Compute the offset as `(page - 1) * size`." The G3 rows: an `api` row driven with curl and an `integration` test. The authorization question. The user answers: "Fine. Commit, push, open the PR, and merge it if it's agent." The spec's `## Plan` section records that answer as the autonomy contract; the unanswered fields, such as opening issues, read `not authorized`.
+2. **One message.** The short spec at `docs/product-engineering/products-pagination-overlap/spec.md`, with `Status: agreed (G1 skipped: repro reproduced at b71e0d4)` and AC1 (R1): "Following the repro, pages 1 and 2 return 25 distinct products, 20 on page 1 and 5 on page 2." Approach: "Compute the offset as `(page - 1) * size`." The G3 rows: an `api` row driven with curl and an `integration` test. The authorization question, which also names the close-out PR. The user answers: "Fine. Commit, push, open the PR, and merge it if it's agent. Same for the cleanup PR." The spec's `## Plan` section records that answer as the autonomy contract; the unanswered fields, such as opening issues, read `not authorized`.
 3. **Stage 5.** On `fix/products-pagination-overlap`, `implementing-plans` writes the test first. It fails on the base with 24 distinct products, the reported reason. Then the one-line fix, and the test passes. The commit also carries `spec.md`.
 4. **Stage 6.** The repro row fails on the base SHA and passes on the candidate SHA; the report records both.
 5. **Stages 7 to 10.** No quick-review findings. Category `agent`: the fix restores the documented behavior and touches no listed area. Full review: all five lenses run, none finds anything, and the verdict is `APPROVE`. The gate holds and the PR merges.
+6. **Close-out.** The spec's Approach is one line and fixes nothing consequential, the profile needed no change, and nothing was deferred. On `docs/products-pagination-overlap-close-out`, one commit removes `docs/product-engineering/products-pagination-overlap/`. Its check rows pass on the head: the folder is gone, the profile is still there, nothing links into the folder. The gate reads the contract from `main`, the PR body quotes it with the base SHA, and the `agent` PR merges through the gate.
 
 ## Small change
 
@@ -72,7 +75,7 @@ A bet from a product context repository is a `feature`, or a `new app` when ther
 - **Gates:** G1 to G4 in one message. `specifying-work-items` runs one interview round, two at most, and leaves the confirmation to that message.
 - **Artifacts:** `spec.md` with its `## Plan` section: one PR slice, the predicted category, the branch, the tasks, and the autonomy contract with every field of the roadmap's. No roadmap and no plan files.
 - **Branch:** the `Branch:` field of the `## Plan` section, default `<type>/<work-item-slug>`.
-- **Path:** 0 → 1 to 4 in one message → 5 → 6 → 7 → 8 → 9 → 10.
+- **Path:** 0 → 1 to 4 in one message → 5 → 6 → 7 → 8 → 9 → 10 → the close-out, which the `## Plan` section names.
 
 **Example.** "Add a Copy link button to the share dialog."
 
@@ -88,8 +91,8 @@ A bet from a product context repository is a `feature`, or a `new app` when ther
 - **Gates:** G1 to G4, one at a time, each through its skill.
 - **Artifacts:** `spec.md`, a decision record when G2 fixes something consequential, `roadmap.md` with the autonomy contract, and `plans/NN-slug.md`.
 - **Branch:** the plan file's `Branch:` line for each PR slice, default `<type>/<work-item-slug>-<NN>[-p<phase>]`.
-- **Path:** 0 → 1 → 2 → 3 → 4, then 5 to 10 for each PR slice in the roadmap's order.
-- **From a bet:** G1 imports the bet at its pinned commit and asks only what it leaves open. G2 cites the context decisions and contracts the bet relies on, and checks every approach's effort against the appetite. G3 never rewords an imported criterion. G4's plans fit the appetite. The finish report hands the results back. See [upstream bets](upstream-bets.md).
+- **Path:** 0 → 1 → 2 → 3 → 4, then 5 to 10 for each PR slice in the roadmap's order, the close-out last.
+- **From a bet:** G1 imports the bet at its pinned commit and asks only what it leaves open. G2 cites the context decisions and contracts the bet relies on, and checks every approach's effort against the appetite. G3 never rewords an imported criterion. G4's plans fit the appetite. The finish report hands the results back, and the close-out waits until the context side has closed the bet. See [upstream bets](upstream-bets.md).
 
 **Example.** "Build saved searches with email alerts."
 
@@ -109,7 +112,7 @@ A bet from a product context repository is a `feature`, or a `new app` when ther
 5. **First pass.** 00 and 01-p1 open first, both `human`, and wait. 01-p2 stacks on 01-p1, runs stages 5 to 9, and opens as `human`. 02-p1 and 03-p1 depend on 01-p2, which is itself stacked, so they would sit two levels deep: they pause. Nothing independent is left, so the loop ends with a finish report: 00, 01-p1 and 01-p2 await you, 01-p2 behind 01-p1.
 6. **Resume.** The user merges 00 and 01-p1 and says "resume the work on saved searches". The host shows both merged. 01-p1 was squash-merged, so 01-p2 is rebased onto `main`, force-pushed with a lease as the contract allows, and retargeted; CI and verification rerun on its new head, and it gets a delta review. It waits for the user again, now based on `main`, so 02-p1 and 03-p1 may stack on it one level deep.
 7. **Parallel.** 02-p1 (`web/search/`) and 03-p1 (`jobs/alerts/`, `templates/email/`) touch disjoint files and consume the same settled contract, so they run in parallel worktrees, each stacked on 01-p2. Once the user merges 01-p2, both are rebased onto `main` and retargeted, and 02-p1 merges through the gate. 03-p1 then updates from the new base, reruns its affected checks, gets a delta review, and waits as `human`. 02-p2, the flag flip, opens as `human`.
-8. **Finish report.** Merged: 00, 01-p1 and 01-p2 by you, and 02-p1 through the gate. Awaiting you: 03-p1 (user-visible email; screenshots of the email in the report), 02-p2 (turns the panel on for users).
+8. **Finish report.** Merged: 00, 01-p1 and 01-p2 by you, and 02-p1 through the gate. Awaiting you: 03-p1 (user-visible email; screenshots of the email in the report), 02-p2 (turns the panel on for users). Close-out: waits for 03-p1 and 02-p2; the decision record for `saved_searches` is already in the decision log, and the mail catcher is in the profile.
 
 ## New app
 
@@ -179,7 +182,7 @@ A bet from a product context repository is a `feature`, or a `new app` when ther
 
 ## The autonomy contract on tracks without G4
 
-On a quick fix or a bugfix with one PR slice, the contract is the user's words in the request, or their answer to the intake question. A bugfix records it in `spec.md`, under a `## Plan` heading that holds only the contract. A quick fix has no spec: once its PR opens, the PR body holds the contract under `## Autonomy contract`, and a resumed session reads it from there.
+On a quick fix or a bugfix with one PR slice, the contract is the user's words in the request, or their answer to the intake question. A bugfix records it in `spec.md`, under a `## Plan` heading that holds only the contract; its close-out, which removes `spec.md`, reads the contract from the base and quotes it in its PR body. A quick fix has no spec: once its PR opens, the PR body holds the contract under `## Autonomy contract`, and a resumed session reads it from there.
 
 - A contract read from a PR body counts only when the body's edit history shows no editor other than the authorizing account (on GitHub, the PR's `userContentEdits` via GraphQL; other hosts: their edit history). Otherwise every field is `not authorized` until the user restates it in the session.
 - Use the twelve fields below in this order, each followed by the user's words in quotes, and `not authorized` for anything unanswered. Never edit the contract; append later words with their date.

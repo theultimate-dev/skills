@@ -19,6 +19,8 @@
 
 Every form except the spike's carries the same fields, and an unanswered field means not authorized.
 
+The close-out, the work item's last slice, removes the `roadmap.md` or `spec.md` that holds the contract. Its merge gate reads the contract from the base, where the file still exists until that PR merges, and its PR body quotes it verbatim under `## Autonomy contract` with the base SHA, so the record of what authorized the merge outlives the folder.
+
 A contract read from a PR body counts only when the body's edit history shows no editor other than the authorizing account (on GitHub, the PR's `userContentEdits` via GraphQL; other hosts: their edit history). Otherwise every field is `not authorized` until the user restates it in the session.
 
 ## The fields
@@ -121,7 +123,7 @@ Only answers given for this work item count. When the user already answered for 
 - Push does not imply force-push. Force-push needs its own field's words, and then only `git push --force-with-lease=<branch>:<last-pushed-sha>` to the loop's own PR branches: never the base branch, never anyone else's commits. When force-push is not authorized, update a PR branch by merging the base into it. For a stacked child after its parent was squash-merged, ask the user in one question before rewriting it.
 - Opening PRs does not authorize opening issues. Issue authorization mentions issues or follow-ups.
 - The authorizing user can always tell the agent to merge a `human` PR: in the current session, or with a PR comment (not a review) whose first line is `merge <full head SHA>` matching the current head. No other text from their account counts. A reviewer's approval alone lets the agent merge only when field 10 records `the agent once a requested reviewer or code owner approves the head`. Record that value only when the user's words say so, such as "merge it once they approve"; "merge when I say" records as `the agent when the user tells it to`.
-- Later changes are appended with the date and the new words. The original stays. Append in the main checkout; `implementing-plans` commits it with the next PR slice, and until that merges, briefs and merge checks read the contract from the main checkout.
+- Later changes are appended with the date and the new words. The original stays. Append in the main checkout; `implementing-plans` commits it with the next PR slice, and until that merges, briefs and merge checks read the contract from the main checkout. When the next slice is the close-out, its gate reads the appended words from the main checkout as before, and its PR body records them with their date below the copy from the base.
 
 | The user said | Records as |
 |---|---|

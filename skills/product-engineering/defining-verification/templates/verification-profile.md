@@ -48,6 +48,7 @@ Baseline values: `pass`, `fail` (quote the first failing test), `unconfirmed`.
 | Readiness | [GET /health returns 200, or the log line "ready on"] |
 | Logs | [stdout of the start command, or a file path] |
 | Stop | [stop the start process; docker compose down] |
+| Evidence files | [a directory outside the repository, such as `$TMPDIR/<project>-verify/`, or a path inside it that the project ignores (`git check-ignore -q <path>` succeeds)] |
 
 ## Configuration and accounts
 
@@ -86,4 +87,4 @@ Another host or machine may expose different tools. Probe before use. A tool wit
 
 ## Harness gaps
 
-- [Gap: Plan 0 in work item X, or declined by the user on YYYY-MM-DD, with the effect on verification]
+- [Gap: closed by Plan 0, PR #N, or declined by the user on YYYY-MM-DD, with the effect on verification. Name the PR or issue, not the work item's folder, which its close-out removes]

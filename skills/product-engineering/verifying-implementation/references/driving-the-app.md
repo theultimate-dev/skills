@@ -175,7 +175,7 @@ psql "$DATABASE_URL" -At -c "select title from tasks where title = 'verify-17272
 
 - Quote text first: the heading, the list entry, the message, the status code, the row.
 - Take a screenshot for every visual or human-eye row and for every failure.
-- Save screenshots and traces outside the working tree, for example in `"$RUN_DIR/evidence/"`, or in the path the profile names. In CI they are uploaded as artifacts. Reference them by path or artifact name.
+- Save screenshots and traces outside the working tree, for example in `"$RUN_DIR/evidence/"`, or in the path the profile names. A path inside the repository must be one the project ignores (`git check-ignore -q <path>` succeeds), so evidence never lands in a commit; when it is not ignored, save outside the working tree and say so in the report. In CI they are uploaded as artifacts. Reference them by path or artifact name.
 - Use seeded data only, so screenshots hold no real personal data.
 
 ## Credentials

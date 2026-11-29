@@ -140,6 +140,7 @@ An agent review is one from the authorizing account whose first line is the verd
 | Edits `.github/workflows/ci.yml` to add a cache step | `human` | Default: CI configuration |
 | Edits AGENTS.md | `human` | Default: instruction file |
 | Docs-only change under `docs/guides/` | `agent` | Default: no listed area |
+| The close-out: removes `docs/product-engineering/<work-item-slug>/` and adds a decision record | `agent` | Default: no listed area; the roadmap or the `## Plan` section names it as the last slice, or a bugfix's intake answer covers it, so it is inside the approved scope |
 | Deletes `orders.test.ts` because the spec removes the orders module | `human` | Always: deleted tests, even when justified |
 | Changes `expect(total).toBe(42)` to `expect(total).toBeGreaterThan(0)` | `human` | Always: weakened assertion |
 | AC3 checked against a mocked payment provider where the verification contract required its test mode | `human` | Always: unobserved AC |

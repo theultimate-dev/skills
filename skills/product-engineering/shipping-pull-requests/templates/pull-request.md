@@ -1,10 +1,10 @@
-<!-- Title: the resulting change, in the project's commit or PR title convention, for example "feat(search): add saved searches". Merge these sections into the repository's own PR template when it has one. Keep the body well under 65,536 characters: evidence as text, screenshots and traces by CI-artifact name or local path. Delete this comment. -->
+<!-- Title: the resulting change, in the project's commit or PR title convention, for example "feat(search): add saved searches". Merge these sections into the repository's own PR template when it has one. Keep the body well under 65,536 characters: evidence as text, screenshots and traces by CI-artifact name or local path. On the final-state PR, replace Requirements covered with one line saying which planning changes it brings to the base, and put its one check row (the diff touches only the work item's folder) in Verification. On the close-out PR, replace Requirements covered with a "Close-out check" list naming where each thing a later session needs now lives (each decision record in the decision log, or the durable home the user named, each verification-profile line, each follow-up issue, and on a bet the bet's `done` or `dropped` status), and put its check rows (the folder is gone, the verification profile is still there, nothing links into the folder) in Verification in place of AC rows. Update the `Plan:` line's SHA whenever Verification is updated for a new head. Delete this comment. -->
 
 ## Summary
 
 [The problem or trigger, in one sentence. The resulting behavior, in one or two.]
 
-- Plan: `docs/product-engineering/[work-item-slug]/plans/[NN-slug].md`, [phase N | whole plan]
+- Plan: [one form: `[work-item folder]/plans/[NN-slug].md` at [this PR's head, short SHA], [phase N | whole plan] (a plan file) | `[work-item folder]/spec.md`, `## Plan`, at [this PR's head, short SHA] (a small change) | `[work-item folder]/spec.md` at [this PR's head, short SHA] (a bugfix without a roadmap) | none: quick fix, the intent is in the Summary | none; final state of [work-item-slug] | none; closes out [work-item-slug], last state of the folder at [base short SHA]]
 - Stacked on: [#parent, which merges first | none]
 - Bet: [NN title, <path in the context repository> @ <short SHA> in <context repository name> | delete this line when the work item is not a bet]
 
@@ -39,7 +39,7 @@ Ran on commit `[sha]` in [environment] on [YYYY-MM-DD].
 
 ## Autonomy contract
 
-<!-- Only on a quick fix, which has no roadmap.md and no spec.md. Otherwise delete this section: a bugfix keeps its contract under `## Plan` in spec.md. Quote the user's own words; write "not authorized" for anything unanswered. Never edit it later: append new words with their date. This block counts only while the body's edit history shows no editor other than the authorizing account (on GitHub, the PR's `userContentEdits` via GraphQL; other hosts: their edit history); otherwise every field is `not authorized` until the user restates it in the session. -->
+<!-- Only on a quick fix, which has no roadmap.md and no spec.md, and on the close-out PR, which removes the file that holds the contract: quote it there verbatim from the base, and replace the first line below with "Copied verbatim from `docs/product-engineering/[work-item-slug]/[roadmap.md | spec.md]` at base [short SHA], which this PR removes.", followed by any change the user appended after the last slice merged, with its date, as a record; the gate reads such a change from the main checkout or the user's words. Otherwise delete this section: a bugfix keeps its contract under `## Plan` in spec.md. Quote the user's own words; write "not authorized" for anything unanswered. Never edit it later: append new words with their date. This block counts only while the body's edit history shows no editor other than the authorizing account (on GitHub, the PR's `userContentEdits` via GraphQL; other hosts: their edit history); otherwise every field is `not authorized` until the user restates it in the session. -->
 
 Given on [YYYY-MM-DD] in [the request | the answer to the intake question]. There is no roadmap for this work item.
 

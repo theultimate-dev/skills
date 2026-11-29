@@ -112,11 +112,13 @@ Detect the facts, then ask. Read [autonomy contract](references/autonomy-contrac
 ## 7. Present the roadmap (G4)
 
 1. Write `roadmap.md` from the [roadmap template](templates/roadmap.md) and one file per plan from the [plan template](templates/plan.md), each plan with `Status: planned` and one `Branch:` line per PR slice. Plan files hold no PR links: live PR state is read from the host by branch name.
-2. Present in one message: the plans table, each PR slice with its predicted category and reason, the order, what runs in parallel, the critical path, and the autonomy contract with the detected facts and the questions from step 6. When the roadmap has `human` slices and the host can schedule tasks, offer to recheck the PRs awaiting review on a schedule and resume the loop when they merge.
+2. Present in one message: the plans table, each PR slice with its predicted category and reason, the order, what runs in parallel, the critical path, the close-out as the last slice, and the autonomy contract with the detected facts and the questions from step 6. When the roadmap has `human` slices and the host can schedule tasks, offer to recheck the PRs awaiting review on a schedule and resume the loop when they merge.
 3. G4 is the user's explicit approval of that roadmap. An edit request is not approval: revise and present again. Approval of an earlier gate is not G4.
 4. On approval, record the answers in the contract and launch the first slices. `running-implementation-loops` drives the loop when it is installed; otherwise take each slice through `implementing-plans`, `verifying-implementation`, `reviewing-code-changes` and `shipping-pull-requests` in that order.
 
-The planning files land with the PR slices, so no two open PRs write the same file. `implementing-plans` commits them: the work item's first slice commits `spec.md`, `roadmap.md` when there is one, a new or changed `docs/product-engineering/verification-profile.md`, the plan file when there is one, and any decision record written at G2; each later plan's first slice commits its own plan file; a plan's final slice sets `Status: done` in its plan file within the same PR. Nothing is committed after a PR opens only to record it. `roadmap.md` stays structural: live PR state is read from the host by branch name, never written into files. When the user accepted the AGENTS.md or CLAUDE.md "How to verify" pointer at G3, schedule it in Plan 0 or its own PR slice: it is an instruction-file change, so `human`.
+The planning files land with the PR slices, so no two open PRs write the same file. `implementing-plans` commits them: the work item's first slice commits `spec.md`, `roadmap.md` when there is one, a new or changed `docs/product-engineering/verification-profile.md`, the plan file when there is one, and any decision record written at G2; each later plan's first slice commits its own plan file; a plan's final slice sets `Status: done` in its plan file within the same PR. Nothing is committed after a PR opens only to record it, except in two docs-only slices of their own: the final-state slice, which commits a bet's last planning changes before its hand-back, and the close-out. `roadmap.md` stays structural: live PR state is read from the host by branch name, never written into files. When the user accepted the AGENTS.md or CLAUDE.md "How to verify" pointer at G3, schedule it in Plan 0 or its own PR slice: it is an instruction-file change, so `human`.
+
+Name the close-out as the work item's last slice, so G4 approves it with the rest and the contract's scope, this work item's PR slices, covers it. Once every other slice has merged, and on a bet once the context side has closed the bet, one docs-only PR on `docs/<work-item-slug>-close-out` removes `docs/product-engineering/<work-item-slug>/`, after checking that its consequential decisions are in the decision log, or the durable home the user named, what it learned about verifying is in `verification-profile.md`, and its follow-ups are issues. Predict it `agent`. The planning files serve the work item while it is open; the decision records and the profile are what later sessions keep.
 
 ## Small-change track
 
@@ -125,6 +127,7 @@ No `roadmap.md` and no plan files. Write the plan into the `## Plan` section of 
 ```
 ## Plan
 PR slice: one PR · Predicted category: agent | human: [reason] · Branch: [type]/[work-item-slug]
+Close-out: after that PR merges, one docs-only PR on docs/[work-item-slug]-close-out removes this folder · Predicted category: agent
 Tasks:
 1. [Failing check first, when one can exist]
 2. [Change]
@@ -162,7 +165,7 @@ The roadmap is fixed at G4. A plan changes after launch only this way:
 | Blocking findings survive 3 full review rounds | The PR becomes `human`; the plan itself stays |
 | Phases split or merge, files or tasks differ, while ACs, categories and dependencies stay the same | Update the plan file in the current PR and add a dated line to its "Changes after launch" section saying why |
 
-After the user resolves an escalation, update the affected plan files and add a dated entry to the roadmap's Decisions section quoting the user. Never rewrite the autonomy contract: append the user's new words with the date. Append in the main checkout, and `implementing-plans` commits it with the next PR slice; until that merges, briefs and merge checks read the contract from the main checkout.
+After the user resolves an escalation, update the affected plan files and add a dated entry to the roadmap's Decisions section quoting the user. Never rewrite the autonomy contract: append the user's new words with the date. Append in the main checkout, and `implementing-plans` commits it with the next PR slice; until that merges, briefs and merge checks read the contract from the main checkout. When the next slice is the close-out, which removes `roadmap.md`, its gate reads the appended words from the main checkout too, and its PR body records them with their date below the contract copied from the base.
 
 ## Report
 

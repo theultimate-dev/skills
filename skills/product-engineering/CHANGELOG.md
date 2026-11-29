@@ -8,6 +8,20 @@ Releases are tagged `product-engineering--vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- The loop now ends every work item that has a planning folder with a close-out. Once every other pull request of the work item has merged, one docs-only pull request on `docs/<work-item-slug>-close-out` removes the work item's folder (`docs/product-engineering/<work-item-slug>/` by default, or wherever your project keeps specs), so later sessions no longer search and read the spec, roadmap and plans of finished work. Before it removes anything, it checks that every consequential decision is a record in your decision log, or in the place you named when the project has none, that what the work item learned about verifying your project is in `verification-profile.md`, and that deferred findings and follow-ups are issues. What has no home moves in the same pull request, or the folder stays and the finish report says why. `verification-profile.md` stays. A quick fix has no folder and no close-out.
+- The roadmap, and the `## Plan` section of a small change, name the close-out as the work item's last slice, so approving the roadmap at G4 covers it. On a bugfix, the intake question asks about it. It is `agent` category unless your pull request policy or the autonomy contract says otherwise. Its merge gate reads the autonomy contract from the base branch, where the file still exists until the close-out merges, and the close-out pull request quotes that contract with the base commit it came from, so the record of what authorized the merge outlives the folder.
+
+### Changed
+
+- On a bet, the close-out waits for the context side: the loop hands the results back, the bet is closed in the context repository as `done` or `dropped`, and then the close-out runs. A stopped or partial bet keeps the folder, because the context side reads it from the base branch. The docs-only pull request that brings decisions made after the last slice to the base branch is now called the final-state slice, on `docs/<work-item-slug>-final-state` by default. When you resume a bet whose pull requests have all merged and that reads `done` or `dropped`, the loop goes straight to the close-out at the bet's original pin, without a drift check or a re-pin.
+- Resuming a work item whose folder is gone now looks for its close-out first: a merged close-out pull request, or a commit that removed the whole folder. An interrupted close-out or final-state pull request is resumed where it stopped, never started twice. A closed-out work item is reported from the host instead of being started again, and new work on the same subject can read the old spec from git history.
+- Each pull request's `Plan:` line now names what it delivers at that pull request's head commit: a plan file, the `## Plan` section of `spec.md` on a small change, or `spec.md` on a bugfix without a roadmap, so it still resolves after the close-out. A quick fix, the final-state slice and the close-out each have their own `none` form.
+- `brainstorming-solutions` starts a decision log when the project has none, with the consequential decision as its first record, unless you decline. When you decline, it asks where the decision should live once the work item closes, and the close-out moves it there.
+- `verifying-implementation` saves evidence inside the repository only in a path the project ignores, and the verification profile template has a row for the evidence path.
+- `verification.md` and `review.md`, written when a work item has no pull request, are removed with the folder at the close-out.
+
 ## [0.2.1] - 2026-11-18
 
 ### Changed

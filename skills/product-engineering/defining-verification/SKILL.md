@@ -47,7 +47,7 @@ Read [driving the app](references/driving-the-app.md) for the capability list, t
 - **No profile yet:** write `docs/product-engineering/verification-profile.md` from the [profile template](templates/verification-profile.md). Mark each command you could not confirm as `unconfirmed`. Never invent a command.
 - **Profile exists:** confirm it. Re-probe the tools. Re-check the commands when manifests, CI, compose or env-example files changed since the commit the profile records (`git log --oneline <recorded-sha>..HEAD -- <those paths>`). Update what changed and the confirmation line.
 
-A new or changed profile lands in the repository with the work item's first PR slice: `implementing-plans` commits it there, with `spec.md` and the other planning files.
+A new or changed profile lands in the repository with the work item's first PR slice: `implementing-plans` commits it there, with `spec.md` and the other planning files. The profile is project-wide and stays when the work item's close-out removes its folder, so what a work item learns about verifying the project goes here, not into `spec.md`.
 
 With a confirmed profile, G3 on this work item shrinks to the AC-to-check mapping plus any change to environments or human-eye items.
 

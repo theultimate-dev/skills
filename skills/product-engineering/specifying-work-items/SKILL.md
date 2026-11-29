@@ -8,7 +8,7 @@ license: MIT
 
 Stage 1 of the product-engineering loop and gate G1. Turn a request into `spec.md`: read the code first, then interview the user about what the code cannot tell you. The repository answers questions of fact. The user answers questions of intent, priority, and trade-off. Ask the user only the second kind. G1 is the user's explicit confirmation of the written spec.
 
-The spec lives at `docs/product-engineering/<work-item-slug>/spec.md` unless the project already keeps specs elsewhere. Leave its Approach and Verification sections empty: `brainstorming-solutions` writes Approach at G2 and `defining-verification` writes Verification at G3. When those skills are not installed, hand over the agreed spec and say that G2 and G3 are still open.
+The spec lives at `docs/product-engineering/<work-item-slug>/spec.md` unless the project already keeps specs elsewhere. It serves the work item while it is open: once every slice has merged, the loop's close-out removes the folder, so a decision a later session needs goes to the decision log. Leave its Approach and Verification sections empty: `brainstorming-solutions` writes Approach at G2 and `defining-verification` writes Verification at G3. When those skills are not installed, hand over the agreed spec and say that G2 and G3 are still open.
 
 ## Scale by track
 

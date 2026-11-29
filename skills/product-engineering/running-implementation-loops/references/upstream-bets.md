@@ -1,6 +1,6 @@
 # Upstream bets
 
-How the loop takes a bet from a product context repository: what a bet is, how to read it without ever writing there, the checks before G1, how each gate treats it, the circuit breaker, and the hand-back when the work ends. A spec built from a bet carries a `Source: bet ` line, and every rule here applies only behind that line.
+How the loop takes a bet from a product context repository: what a bet is, how to read it without ever writing there, the checks before G1, how each gate treats it, the circuit breaker, and the hand-back and close-out when the work ends. A spec built from a bet carries a `Source: bet ` line, and every rule here applies only behind that line.
 
 ## Contents
 
@@ -49,15 +49,15 @@ The context repository belongs to another workflow. Read it; never change it.
 
 ## Intake checks
 
-Run these before G1, and again on resume.
+Run these before G1, and again on resume. A resume whose delivery slices have all merged reads the PR state first: when the bet reads `done` or `dropped`, it skips these checks and the drift check and goes to the close-out at the original pin, because no code will change.
 
 | Check | Passes when | Otherwise |
 |---|---|---|
-| Status | `ready`, or `in delivery` with a Handoff naming this repository and this work-item slug: the normal handoff, or a resume when the work item already exists here | `shaped`: ask whether to proceed before the context side marked it ready, and quote the answer on the Source line. `in delivery` for another repository or slug, `built`, `done` or `dropped`: stop and ask |
+| Status | `ready`, or `in delivery` with a Handoff naming this repository and this work-item slug: the normal handoff, or a resume when the work item already exists here | `shaped`: ask whether to proceed before the context side marked it ready, and quote the answer on the Source line. `in delivery` for another repository or slug, `built`, `done` or `dropped`: stop and ask. On resume of a work item here whose delivery slices have all merged, these are expected: `done` or `dropped` starts the close-out without the drift check, and `built` waits for the context side |
 | Pin | `Context pinned:` holds a full SHA, and `git -C <ctx> cat-file -e <sha>^{commit}` succeeds | Pasted in an issue: take the bet's path and the pinned SHA from the issue. No pin: pin to the context repository's HEAD only when `status --porcelain` for the bet and every path it names prints nothing, and mark the Source line "pinned by the loop at intake". Commit missing from the checkout: ask the user to update it; never fetch. Not a git repository: ask the user to commit it, or proceed unpinned in their words, with drift recorded as "not checkable" |
 | Code repository | The `Code repository:` line names this repository, by name or remote | Stop and ask |
 | Depends on | Each dependency's bet file (in the `product-context` layout, `roadmap/v*/bets/NN-*.md`) has Status `built` or `done` at the latest commit, or its work item in this repository has every slice merged on the host | Ask; record the answer as an assumption in `spec.md` |
-| Bets in flight | No other unfinished work item here has a `Source: bet ` spec | List them, name shared contracts or files under Constraints, and ask which goes first where they collide |
+| Bets in flight | No other work item here with a `Source: bet ` spec has a slice that has not merged; one that only waits for its close-out does not count | List them, name shared contracts or files under Constraints, and ask which goes first where they collide |
 | Access | The checkout is readable from here | Ask for access, or for the bet and its context pack pasted at the pin; the Source line then says "pasted, not checked against the pin" |
 
 ## Track
@@ -106,7 +106,7 @@ When a roadmap exists, each mark also gets a dated entry in its Decisions; G4 co
 
 ## Drift and re-pin
 
-Check for drift at intake, on resume, and before the finish report; never per slice.
+Check for drift at intake, on resume, and before the finish report; never per slice, and never on a resume that only closes out a bet that reads `done` or `dropped`: the context side's close edits the files compared here, and no code will change.
 
 ```bash
 git -C <ctx> diff --name-only <pin> HEAD -- <bet> <catalogue files> <contracts> <decisions> <context pack paths>
@@ -139,9 +139,19 @@ Then start no new slice. Pull requests already in flight continue through review
 
 ## Hand-back
 
-When every slice has merged, or the loop stopped or the bet was dropped, the finish report adds a hand-back. Rebuild it from durable sources: `spec.md` (the Source line, the criteria including `AC-E`, the marks), the roadmap's Decisions, the plan files' notes and changes after launch, the decision records in this repository that name the bet, and the pull requests on the host, found by the plan files' branch names. Commit nothing new for the hand-back itself.
+When every slice has merged, or the loop stopped or the bet was dropped, the finish report adds a hand-back. Rebuild it from durable sources, which are on the base until the close-out: `spec.md` (the Source line, the criteria including `AC-E`, the marks), the roadmap's Decisions, the plan files' notes and changes after launch, the decision records in this repository that name the bet, and the pull requests on the host, found by the plan files' branch names. Commit nothing new for the hand-back itself.
 
-The base must hold those planning files in their final state, because the context side reads them from there. When a cut, an extension, a re-pin, a drop, or a plan's `Status: done` exists only in the main checkout after the last slice merged, open one closing PR slice that commits only `docs/product-engineering/<work-item-slug>/`. It is `agent` category unless the contract or the project's policy says otherwise, and it lands like any other slice. This is the one exception to committing nothing after a PR opens only to record it.
+The context side reads those planning files from this repository's base until it has closed the bet, so the base must hold them in their final state. When a cut, an extension, a re-pin, a drop, or a plan's `Status: done` exists only in the main checkout after the last slice merged, open the final-state slice before the hand-back: one docs-only PR slice, on `docs/<work-item-slug>-final-state` by default, that commits only `docs/product-engineering/<work-item-slug>/`. It claims no AC: its check row is that its diff touches only that folder, and its PR's `Plan:` line reads `Plan: none; final state of <work-item-slug>`. It is `agent` category unless the contract or the project's policy says otherwise, and it lands like any other slice.
+
+The folder stays on the base until the context side has closed the bet. The order is:
+
+1. the last slice merges;
+2. the final-state slice, when the base lacks the final state;
+3. the hand-back, in the finish report;
+4. the context side closes the bet, with `reconciling-product-context` or by the user's hand, and the bet's `Status:` reads `done` or `dropped`;
+5. the close-out slice removes `docs/product-engineering/<work-item-slug>/`.
+
+Learn that the bet is closed by reading its `Status:` line at the context repository's latest commit, read-only, or from the user's words; a close the user has not committed there yet counts only through their words. A `stopped` or `partial` bet keeps the folder, and so does a bet that stays `built` while a context change waits. The final-state slice and the close-out are the two exceptions to committing nothing after a PR opens only to record it. [Loop and recovery](loop-and-recovery.md) holds the close-out's check, its slice and its contract.
 
 ```markdown
 ### Hand-back to bet [NN]: [title]
@@ -160,5 +170,5 @@ The base must hold those planning files in their final state, because the contex
 
 Next, by outcome:
 
-- **Built, partial or dropped:** close the bet in the context repository, with `reconciling-product-context` when it is installed; otherwise the user updates the bet's Status and Outcome log there.
-- **Stopped:** reshape the bet in the context repository, with `shaping-bets` when it is installed, then resume with the kickoff line at the new SHA.
+- **Built, partial or dropped:** close the bet in the context repository, with `reconciling-product-context` when it is installed; otherwise the user updates the bet's Status and Outcome log there. Once it reads `done` or `dropped`, resume this work item to run the close-out. A bet the context side leaves `in delivery` as partial keeps the folder until its missing work lands and it is closed.
+- **Stopped:** reshape the bet in the context repository, with `shaping-bets` when it is installed, then resume with the kickoff line at the new SHA. The folder stays, because the reshaped bet continues this work item.
