@@ -80,7 +80,7 @@ A bet's Architecture section names what it consumes and what it produces or chan
 
 A contract may leave details open on purpose, such as field names or error codes for a new message, when the bet producing them is the only one building them yet. The implementation loop settles them at its G2 and reports them in its hand-back. In as-built mode, write them into the contract:
 
-1. Read the implementation loop's hand-back, its settled contract details, when it is given. When the code repository runs the product-engineering loop, also read the work item's `spec.md` Approach section and the code repository's decision records that name the bet.
+1. Read the implementation loop's hand-back, its settled contract details, when it is given. When the code repository runs the product-engineering loop, also read the work item's `spec.md` Approach section, from the code repository's base or, once the work item is closed out, from the commit before the removal, as [baseline and refresh](baseline-and-refresh.md) shows, and the code repository's decision records that name the bet.
 2. Write the settled details into the contract's operations, errors and examples.
 3. Raise the version when the shape changed; leave it when the details only filled what was declared open.
 4. Remove the details from "Open details" and add a History line naming the record that settled them, as `<repository>: decisions/NNNN-title.md`. A bet number may appear in plain text for provenance; never link to the roadmap.

@@ -78,7 +78,7 @@ Never flip `planned` to `built` here. A section of the shipped version that is s
 Run when a bet closes. `reconciling-product-context` calls this mode with the bet and the code repository's evidence; run it directly when that skill is missing.
 
 1. For each element the bet delivered, flip `Status: planned` to `built`.
-2. For each contract the bet produced or changed, write the details the implementation loop settled: from its hand-back's settled contract details when given, and, when the code repository runs the product-engineering loop, from the work item's `spec.md` Approach and the code repository's decision records that name the bet. A change in shape is a new contract version. Rebuild the Contracts table.
+2. For each contract the bet produced or changed, write the details the implementation loop settled: from its hand-back's settled contract details when given, and, when the code repository runs the product-engineering loop, from the work item's `spec.md` Approach, read from the code repository's base or, once the work item is closed out, from the commit before the removal, as [baseline and refresh](references/baseline-and-refresh.md) shows, and from the code repository's decision records that name the bet. A change in shape is a new contract version. Rebuild the Contracts table.
 3. For each divergence between what was built and what `architecture/` says: when the user accepts the built version, update the architecture and record a decision when the change is consequential; otherwise record an open question in `roadmap/open-questions.md`, owned by the user.
 4. Link each code repository decision record that moved the architecture from the section it changed, as `<repository>: decisions/NNNN-title.md`.
 5. Pass anything meant for the bet's outcome log to `reconciling-product-context`. Never write into the bet.
@@ -108,7 +108,7 @@ Say in one line which skill is missing, then produce its essential outcome yours
 |---|---|
 | `decision-records` | A record in `decisions/NNNN-kebab-title.md` with `- Status:` and `- Date:` lines and the sections Context, Options, Decision, Consequences, plus its row in `decisions/README.md` |
 | `curating-product-requirements` | A missing requirement or term becomes an open question in `roadmap/open-questions.md`; never edit `product/` from here |
-| `reconciling-product-context` | Run as-built mode directly from the merged pull requests, the loop's hand-back when given, and, when the code repository runs the product-engineering loop, its `spec.md` and decision records |
+| `reconciling-product-context` | Run as-built mode directly from the merged pull requests, the loop's hand-back when given, and, when the code repository runs the product-engineering loop, its `spec.md`, read as [baseline and refresh](references/baseline-and-refresh.md) shows, and decision records |
 
 ## Report
 

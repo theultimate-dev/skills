@@ -37,7 +37,7 @@ Go below a heading when the content under it changes kind: a requirement table i
 | Plan | Versions, milestones, phases, timelines, done-when | `roadmap/README.md`, `roadmap/vN/README.md` |
 | Risk, open question | Risk tables, unchecked questions, TODO lists about the product | `roadmap/risks.md`, `roadmap/open-questions.md` |
 | Prerequisite outside the code | Accounts, legal checks, purchases, enrolments | The version brief's prerequisites |
-| Evidence | Market scans, name checks, benchmarks, source lists | `research/YYYY-MM-DD-<topic>.md`, or next to the claim it supports |
+| Evidence | Market scans, name checks, benchmarks, source lists | `research/YYYY-MM-DD-<topic>.md`, cited by the claim it supports, or next to that claim; evidence no claim needs is dropped, because git history keeps the original |
 | Framing | Q&A addressed to a reader, bylines, "where I push back" | Its content to its kinds above; the framing itself is dropped |
 
 A section about one version goes to the same layer as any other section of its kind, tagged with the version. Architecture for V2 goes into `architecture/` with `Since: V2 · Status: planned`; it does not get a V2 architecture file.

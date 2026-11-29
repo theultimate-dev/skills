@@ -20,7 +20,7 @@ This is the product context repository for [product]: [one sentence on what the 
 | `roadmap/v[N]/bets/README.md` | The bet board |
 | `roadmap/risks.md`, `roadmap/open-questions.md` | The registers |
 | `design/` | Product and design work per initiative |
-| `research/` | Dated evidence; never current truth |
+| `research/` | Dated evidence that a file here cites, verdicts, and migration maps; never current truth |
 
 ## Reading order by task
 
@@ -40,7 +40,7 @@ This is the product context repository for [product]: [one sentence on what the 
 3. IDs are permanent: never reuse or renumber; a dropped requirement stays, with its reason.
 4. Folder indexes, the bet board, coverage tables and counts are derived; never edit them by hand.
 5. Accepted decisions are superseded, never edited.
-6. Research is evidence, not truth.
+6. Research is evidence, not truth. Commit a note when a file that stays cites it or it records a verdict, and keep migration maps; other research stays in a working folder git ignores, or outside the repository.
 7. Point at the code, never copy it.
 8. Markdown only, except prototypes under `design/<initiative>/`.
 9. Code repositories only read this repository, at a pinned commit.

@@ -4,18 +4,31 @@ How to read what a bet produced, decide whether it is built, and fold it back in
 
 ## Reading the code repository and its host
 
-The code repository is read-only for this skill. Allowed:
+The code repository is read-only for this skill. `<folder>` below is the work item's folder: `docs/product-engineering/<slug>/` by default, or the place where the code repository keeps its specs, as SKILL.md step 1 finds it. Allowed:
 
 | Purpose | Command |
 |---|---|
 | Find the base branch | `git -C <code> symbolic-ref --short refs/remotes/origin/HEAD`, or the base the roadmap's contract names |
-| Read a file as merged | `git -C <code> show <base>:docs/product-engineering/<slug>/spec.md` |
-| List what the base holds | `git -C <code> ls-tree -r --name-only <base> -- docs/product-engineering/<slug>/ decisions/` |
+| Read a file as merged | `git -C <code> show <base>:<folder>spec.md` |
+| List what the base holds | `git -C <code> ls-tree -r --name-only <base> -- <folder> decisions/` |
 | Check state without locks | `git -C <code> --no-optional-locks status --porcelain` |
 | Find a slice's pull request | `gh pr list -R <owner/repo> --head <branch> --state all --json number,url,state,mergedAt,mergeCommit,headRefOid,body` |
 | Read a file the local base lacks | `gh api repos/<owner/repo>/contents/<path>?ref=<base>`, decoding the base64 content |
+| Find the final-state slice's pull request | `gh pr list -R <owner/repo> --head docs/<slug>-final-state --state all --json number,url,state,mergedAt,mergeCommit`, or the branch the hand-back names |
+| Find the close-out's pull request | `gh pr list -R <owner/repo> --head docs/<slug>-close-out --state merged --json number,url,mergedAt,mergeCommit` |
+| Find the commit that removed the folder | `git -C <code> log --diff-filter=D --format=%H -1 <base> -- <folder>` |
+| Check that its parent holds the work item | `git -C <code> ls-tree -r --name-only <that sha>^ -- <folder>`, which lists `spec.md` among the files |
+| Read a file from before the removal | `git -C <code> show <that sha>^:<folder>spec.md` |
 
 Never write, commit, stash, fetch, pull, check out or run scripts in the code repository. When the local base is behind the host, read through the host or ask the user to update their checkout.
+
+## The planning folder and the close-out
+
+The implementation loop ends a bet's work item in this order: the last slice merges; the final-state slice, when needed, commits to the base the cuts, extensions, re-pins, drops or plan statuses that existed only in a checkout; the loop hands the bet back; this skill closes the bet; then the code side's close-out removes `<folder>` in a final docs-only pull request. The close-out waits until the bet is `done` or `dropped`, so a close reads the folder from the base.
+
+**The final-state slice.** Before closing, look for it: branch `docs/<slug>-final-state` by default, or the branch the hand-back names. When its pull request is open, or the hand-back says one is needed and none has merged, the base does not hold the final planning files yet: report that and wait, then read the updated base once it has merged. With no such branch and no mention in the hand-back, the base already holds the final state.
+
+**Closed out early.** Treat the work item as closed out early only when the base tree lacks the whole folder, so `ls-tree` on the base lists nothing under `<folder>`, and one of these holds: a merged close-out pull request exists for the work item, on `docs/<slug>-close-out` by default, or the commit that removed the folder has the work item's files, `spec.md` among them, in its parent. Then read every planning file at that parent with the commands above, and write the close-out pull request and both short SHAs on the outcome log's Work item line, so the evidence can be traced. The removal of one file under the folder is not a close-out: while the base still lists files there, read the base. When the folder is gone without either proof, or a slice is still unmerged, stop and ask.
 
 ## The evidence, source by source
 
@@ -43,6 +56,8 @@ A criterion is observed when a merged pull request's verification report shows i
 - **Cut.** A criterion cut with the user's words in `spec.md` is accounted for, not observed; the mark in `spec.md` is authoritative. A matching entry in the roadmap's Decisions is expected only for a cut made after G4. Cutting is allowed only for `~` items, so a cut on a criterion without `~` is a finding: ask.
 
 List every bet criterion and every `AC-E` in one table with its result and evidence (pull request, short SHA), as the outcome log does. A criterion with no row in any merged report is not observed.
+
+A final-state or close-out pull request reports no bet criterion, and merging it changes no slice's merged head, so it changes no result here. List a merged final-state pull request under Shipped with `final state` as its slice, and a close-out that merged before this close on the outcome log's Work item line. Leave both out of the criteria table.
 
 ## Architecture or implementation
 
