@@ -18,12 +18,19 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-11-29
+
 ### Added
 
 - Decision record [0023](decisions/0023-keep-what-later-sessions-need.md): a file stays in the repository only while a person or an agent needs it in a later session. It records why the plugins commit a work item's planning files only while the work item is open and then close it out, keep bets and architecture studies, commit research only where a file that stays cites it or it records a verdict, and keep briefs, findings, reviews and drafts out of git. It supersedes decisions 0009 and 0014 in part and adds to 0013, 0020 and 0022, which stay unchanged.
 
 ### Changed
 
+- Plugins released with this version:
+  - `product-engineering` [0.3.0](https://github.com/theultimate-dev/skills/releases/tag/product-engineering--v0.3.0): the loop ends a work item with a close-out: once everything else has merged, and on a bet once the context side has closed it, one docs-only pull request removes the work item's planning folder after its decisions and verification knowledge have a lasting home.
+  - `product-context` [0.3.0](https://github.com/theultimate-dev/skills/releases/tag/product-context--v0.3.0): only research that a kept file cites or whose verdict settles a question is committed, the audit report stays in the conversation with a home for each deferred finding, and a bet is closed before the code repository removes its planning folder.
+  - `software-architecture` [0.1.1](https://github.com/theultimate-dev/skills/releases/tag/software-architecture--v0.1.1): the architecture folder holds only the index, the page, the standing views and self-contained studies; working notes, briefs and saved reports go in an ignored working folder.
+  - `product-design` [0.4.1](https://github.com/theultimate-dev/skills/releases/tag/product-design--v0.4.1): every skill says which discovery files your project commits and which are working material, and a rejected direction worth remembering goes into a decision record.
 - `AGENTS.md` now says which files this repository keeps: decision records, evaluations, the verification profile and the folder of a work item that is still open. Working notes stay in the ignored `specifications/`, and a finished work item's folder is removed when the work item closes out.
 - `docs/product-engineering/verification-profile.md` gains what the `software-architecture` work item learned about verifying this repository: running a skill's shell script on macOS and in a Linux container, checking how GitHub draws a Markdown file through a secret gist, and classifying the flags of a transcript scan.
 
@@ -223,7 +230,8 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 - Published releases are immutable: their archives, `checksums.txt` and tag cannot change after publication.
 - The CI and release workflows run `actions/checkout` pinned to a full commit SHA, and Dependabot proposes updates to it weekly.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/theultimate-dev/skills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/theultimate-dev/skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/theultimate-dev/skills/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/theultimate-dev/skills/compare/v0.4.1...v0.4.2
