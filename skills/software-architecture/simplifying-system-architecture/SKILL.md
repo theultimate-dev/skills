@@ -57,7 +57,7 @@ The study reads the standing views and the decision log and edits neither while 
 
 ## Gate: Accept
 
-Show the person the result: each proposed change with what it removes, the guarantees it re-homes and where, the net complexity, and what to measure first; or the reasons nothing should change. Ask them to accept, narrow (accept some changes, decline others) or decline. Silence is not acceptance: until they answer, the Accept section says the study is waiting, and nothing outside the study changes.
+Show the person the result: each proposed change with what it removes, the guarantees it re-homes and where, the net complexity, and what to measure first; or the reasons nothing should change. Ask them to accept, narrow (accept some changes, decline others) or decline. Silence is not acceptance: until they answer, the Accept section says the study is waiting, and nothing outside the study changes. When the answer may come in a later session and you save the report to a file, save it where the conventions' "Working material stays outside the folder" says, usually the ignored working folder, not in a temporary folder or the architecture folder, because it has to last until the person answers and stays uncommitted.
 
 When they answer, record it as below and then give a short updated report that opens with the current outcome; where an earlier report was saved to a file, rewrite that file as a whole for the new state instead of adding to it, and read it once more for any line that still says the study is waiting:
 
@@ -65,6 +65,8 @@ When they answer, record it as below and then give a short updated report that o
 2. **Offer a decision record** for the accepted changes, and write it only when the person says yes: in the decision log the location rule found, in that log's own format, or with the parts Title, Status, Date, Context, Decision, Consequences when it has none. Its Context links the study, and its Consequences name the guarantees re-homed and the measurements to run. When the change reverses an accepted record, the new record supersedes it by link; never edit the old one. Record in the Accept section whether it was written.
 3. **Update the standing views as a separate step,** for accepted changes only: new elements and arrows go in as `planned`, with the `planned` class, dotted arrows and the decision record or the person's statement as evidence. A part accepted for removal still runs, so it stays `built`; name its planned removal in the view's prose and link the decision under Related, leaving its rows unchanged so the Verified part still holds. Add new ids to the index's element ids table. The study and its views stay exactly as they were: they are the record of why. In a prototype context, a planned element needs an open bet that introduces it, as the conventions' row for that context says: offer the accepted change as input for a bet and leave its standing views unchanged. In a product context repository, hand the study over to the process that owns its architecture.
 4. **Rebuild the page again** (step 13).
+
+Once the person has the updated report, the study holds the answer, so a report saved to a file can be deleted.
 
 When the answer is "nothing should change" and the person agrees, record that answer the same way; there is nothing to plan. When a part stays because of a guarantee nobody had written down, list it in your report as a choice worth recording, so the next person who asks finds the reason.
 

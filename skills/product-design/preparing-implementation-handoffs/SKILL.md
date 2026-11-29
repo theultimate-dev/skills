@@ -32,4 +32,6 @@ State what was inspected or tested, what failed, and what was not verified. A pr
 
 Present a readiness judgment: ready for engineering planning, ready only for prototype evaluation, or needs named product/design decisions. Reuse prior approvals or explicit delegation. If final product/design acceptance remains pending, say so; do not introduce a new approval when it is already established.
 
+The handoff is a file the project commits, with the refined prototype and notes it cites, because engineering reads it in a later session. It stays until engineering has imported it into its own specification, and can then be removed. Link it only to files the project keeps: the discovery index, direction comparisons and sketches stay in a folder the project ignores or outside the repository, so name a rejected direction by its decision record rather than by a link to its sketch.
+
 Return artifact links, material limitations, and the next engineering questions. This skill does not authorize implementation or release. Without filesystem access, provide complete copyable Markdown and state that no file was created.

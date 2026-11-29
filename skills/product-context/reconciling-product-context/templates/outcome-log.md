@@ -1,7 +1,7 @@
 <!-- Paste this under the bet's "## Outcome log" heading and fill every [bracket]. Evidence names a pull request and a short SHA, never a claim without a source. Code-repository files are named by repository and path, never by a local checkout path. Delete sections that do not apply and this comment. -->
 
 Closed: [YYYY-MM-DD] · Result: [built | partial | stopped | dropped] · Status set: [done | built | dropped | unchanged]
-Work item: [code repository name]: `docs/product-engineering/[slug]/` · Pins: `[short sha]` [at handoff | pinned by the loop at intake | pasted, not checked against the pin][, `[short sha]` re-pinned [YYYY-MM-DD]: "[user's words]"]
+Work item: [code repository name]: `[work item folder, docs/product-engineering/[slug]/ by default]`[ · closed out early[ by #[NN]] in `[short sha]`, read at its parent `[short sha]`] · Pins: `[short sha]` [at handoff | pinned by the loop at intake | pasted, not checked against the pin][, `[short sha]` re-pinned [YYYY-MM-DD]: "[user's words]"]
 Appetite: [M | L] ([N] plans) · Used: [N] plans, [N] pull requests[ · Raised in the bet [YYYY-MM-DD]: "[user's words]"][ · Extended in the loop [YYYY-MM-DD]: "[user's words]"]
 Not checked: [sources that could not be read, and why | none]
 

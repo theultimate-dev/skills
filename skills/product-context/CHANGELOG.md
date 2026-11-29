@@ -8,6 +8,13 @@ Releases are tagged `product-context--vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed
+
+- `structuring-product-context` says which research is committed: a note that a layer file, a decision or a bet's context pack cites, a note whose verdict stops the same question being asked again, and the migration map. Other research stays in a working folder the repository ignores, or in a folder outside it, so the research layer holds only notes later sessions read. The `AGENTS.md` template states the same rule, and adopting documents drops evidence no claim needs, since git history keeps the original.
+- `reconciling-product-context` delivers the audit report in the conversation and commits nothing for it. A finding you defer gets a home a later session finds: the risk or open-question register for a real product risk or question, otherwise an issue drafted for the context repository's host. The audit adds a check for committed research notes that nothing cites, and treats a link to an untracked note as broken.
+- `reconciling-product-context` closes a bet in the same order as the implementation loop's close-out: it reads the work item's planning files from the code repository's base, which keeps them until the bet is `done` or `dropped`. When the code side's final-state pull request is still open, or the hand-back says one is needed and none has merged, it tells you and waits for it before closing. When the code side already closed the work item out, shown by a merged close-out pull request or by a removal commit whose parent holds the work item's files, it reads the files at that parent and names it in the outcome log. These lookups use the folder where the code repository keeps its specs. After writing `done` or `dropped`, it tells you the code repository can now close out the work item.
+- `designing-system-architecture` in as-built mode reads the work item's `spec.md` and `roadmap.md` from the code repository's base while the work item is open, and from the commit before the close-out removed them once it is closed out, so running it on request after a bet closed still finds them.
+
 ## [0.2.1] - 2026-11-18
 
 ### Changed

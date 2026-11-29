@@ -16,7 +16,7 @@ Directories are sorted by how often their content changes. Slow layers never dep
 | `decisions/` | Product and architecture decision records, with an index | Append-only: one record per consequential choice | `decision-records`, called by the other skills |
 | `roadmap/` | When and in what order: versions, gates, version briefs, milestones, bets, the risk and open-question registers | Often: every shaping, handoff and close | `planning-product-roadmaps`, `shaping-bets` |
 | `design/<initiative>/` | Product and design work for one initiative: briefs, UX flows, visual directions, prototypes | Per initiative | the `product-design` skills |
-| `research/` | Dated evidence: comparisons, spikes, name checks, interview notes, source lists | Append-only | anyone |
+| `research/` | Dated evidence that a file which stays cites: comparisons, spikes, name checks, interview notes, source lists; verdicts that settle a question; migration maps | Append-only | anyone |
 
 ```
 <product>-context/
@@ -60,7 +60,7 @@ Directories are sorted by how often their content changes. Slow layers never dep
 │           ├── README.md         bet board (derived)
 │           └── 01-<slug>.md …
 ├── design/<initiative>/
-└── research/YYYY-MM-DD-<topic>.md
+└── research/YYYY-MM-DD-<topic>.md   cited evidence, verdicts, migration maps
 ```
 
 Omit what a product does not need: a single-container product has no `components/`, a product without a business side has no `business.md`. Keep the directory names; agents rely on them.
@@ -72,7 +72,7 @@ Omit what a product does not need: a single-container product has no `components
 3. **IDs are permanent.** Never reuse or renumber an ID. A requirement that no longer applies stays in its table with status `dropped` and a reason.
 4. **Indexes are derived.** Folder READMEs, the bet board, coverage tables and counts are rebuilt from the files they index, by the skill that changed those files or by `reconciling-product-context`. Never edit them by hand.
 5. **Decisions are superseded, never edited.** An accepted record's decision text never changes; a new record supersedes it.
-6. **Research is evidence, not truth.** A research note records what was found on a date. A current fact belongs in its layer, citing the note.
+6. **Research is evidence, not truth.** A research note records what was found on a date. A current fact belongs in its layer, citing the note. Commit a note when a file that stays cites it (a layer file, a decision, a bet's context pack), or when it records a verdict that stops the same question being asked again, such as a name check that rules a name out. The migration map of an adopt or restructure is kept as evidence of where things went. Other research, such as a comparison nothing cites yet or notes taken while shaping, stays in a working folder the repository ignores (`git check-ignore -q <folder>`), or in a folder outside the repository: a committed note that nothing cites goes stale and misleads the next agent that searches the tree. When a file that stays comes to cite a working note, move the note into `research/` in the same change, so the link resolves at every commit.
 7. **Point at the code, never copy it.** Describe structure, contracts and rules; leave file layouts and code to the code repository.
 8. **Markdown only,** except prototypes under `design/<initiative>/`, which may be offline HTML.
 9. **The context repository is read-only from code repositories.** Agents in a code repository read it at a pinned commit and never write there. Changes come back through reconciliation.

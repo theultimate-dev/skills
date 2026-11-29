@@ -33,4 +33,6 @@ Show the recommendation, consequential assumptions, and any alternatives that st
 
 Return the brief, unresolved questions with their implications, and the next useful design input. Preserve the distinction between a blocker to design and a question engineering can resolve later. If later UX or prototype work changes behavior, update the requirement and note which prior decision needs review.
 
+The brief is a file the project commits, in its existing artifact location, because design and engineering read it in later sessions. It stays until engineering has imported it into its own specification, and can then be removed. Notes that served only the shaping go in a folder the project ignores, or outside the repository.
+
 This skill can run alone. It does not require the discovery coordinator or any other skill. Without file access, provide complete Markdown and a suggested filename and state that no file was written.

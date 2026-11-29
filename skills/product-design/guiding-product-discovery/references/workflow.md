@@ -33,7 +33,7 @@ Record only what a fresh agent needs to continue:
 - Open questions with their consequences and whether they block the next phase.
 - Next concrete action and the expected deliverable.
 
-Do not create a parallel source of truth when the project already tracks this information. Update the existing brief or index instead. Prefer descriptive filenames; preserve old alternatives when replacing them would erase decision context.
+Do not create a parallel source of truth when the project already tracks this information. Update the existing brief or index instead. Prefer descriptive filenames. When replacing an alternative would erase decision context, record the alternative and the reason it lost in a decision record, in the project's decision log or wherever the project records decisions, and let its files go. This working memory, the discovery index, lives in a folder the project ignores or outside the repository; the brief, UX specification and handoff are the files the project commits.
 
 ## Research discipline
 

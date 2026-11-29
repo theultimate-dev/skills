@@ -1,6 +1,6 @@
 ---
 name: reconciling-product-context
-description: "Folds delivered work back into a product context repository and keeps it coherent. Closes a bet after its pull requests merge: confirms every acceptance criterion was observed on merged code, updates requirement statuses and the architecture as built, writes contract details settled during implementation into the contracts, links implementation decision records that moved the architecture, updates risks and open questions, writes the bet's outcome log, and rewrites the derived indexes. Also audits for drift: broken links, duplicate or reused IDs, requirements owned by no bet or by two, stale indexes and verified-on dates, facts kept in two places, stable files linking to volatile ones. Use when the user says bet N is merged, close bet N, drop bet N while it is in delivery, sync the docs with what we built, or audit the docs. Not for verifying or reviewing code (verifying-implementation, reviewing-code-changes)."
+description: "Folds delivered work back into a product context repository and keeps it coherent. Closes a bet after its pull requests merge: confirms every acceptance criterion was observed on merged code, updates requirement statuses and the architecture as built, writes contract details settled during implementation into the contracts, links implementation decision records that moved the architecture, updates risks and open questions, writes the bet's outcome log, and rewrites the derived indexes. Also audits for drift: broken links, duplicate or reused IDs, requirements owned by no bet or by two, stale indexes and verified-on dates, facts kept in two places, stable files linking to volatile ones, research notes nothing cites. Use when the user says bet N is merged, close bet N, drop bet N while it is in delivery, sync the docs with what we built, or audit the docs. Not for verifying or reviewing code (verifying-implementation, reviewing-code-changes)."
 license: MIT
 ---
 
@@ -15,7 +15,7 @@ The repository's shape, IDs and statuses are in its `AGENTS.md`. The examples us
 | Mode | Triggers | Ends with |
 |---|---|---|
 | Close a bet | "Bet 07 is merged", "close bet 07", "drop bet 07" for a bet `in delivery`, the implementation loop's hand-back pasted in | The bet `done` or `dropped` with its outcome log, or a `built`, `partial` or `stopped` result with what is missing |
-| Audit | "Audit the docs", "sync the docs with what we built", before a version boundary | An audit report: mechanical fixes made, substantive findings for the user |
+| Audit | "Audit the docs", "sync the docs with what we built", before a version boundary | An audit report in the conversation, not committed: mechanical fixes made, substantive findings for the user, and a home for each finding the user defers |
 
 ## Close a bet
 
@@ -24,6 +24,8 @@ The repository's shape, IDs and statuses are in its `AGENTS.md`. The examples us
 Read the bet file. Its status should be `in delivery`; a bet never handed off (`shaped` or `ready`) is dropped by `shaping-bets`, not here. The pin is on the bet's `Context pinned:` line, and its `## Handoff` names the code repository and the work-item slug. Locate the code repository checkout: the path the user gives, or the sibling the handoff names. Ask once when neither resolves.
 
 Find the work item's `spec.md`, at `docs/product-engineering/<work-item-slug>/` unless the code repository keeps specs elsewhere. Confirm that its `Source:` line names this bet and this context repository. A different pin is fine when the Source line carries a `re-pinned from` mark, the roadmap's Decisions record a re-pin, or a later Kickoff line in the bet's Handoff names it.
+
+Read that folder from the code repository's base. The code side keeps it there until the bet is `done` or `dropped`, because this close reads it. Before closing, look for the code side's final-state slice, on `docs/<work-item-slug>-final-state` by default or the branch the hand-back names: when its pull request is open, or the hand-back says one is needed and none has merged, the base still lacks the final planning files, so report that and wait, then read the updated base. When the base tree lacks the whole folder, and either a merged close-out pull request exists, on `docs/<work-item-slug>-close-out` by default, or the commit that removed the folder holds the work item's files in its parent, the work item was closed out early: read the files at that parent, as [closing a bet](references/closing-a-bet.md) shows, and name it in the outcome log. A folder gone without that proof, or while a slice is still unmerged: stop and ask.
 
 A bet with no Handoff was pinned by the loop, or pasted into an issue. Take the pin from the spec's `Source:` line, which then ends in one of two ways:
 
@@ -34,7 +36,7 @@ Any other mismatch between the bet and the spec: stop and ask.
 
 ### 2. Gather the evidence, read-only
 
-The code repository is read-only for this skill, exactly as the context repository is for the implementation loop: never write, commit, stash, fetch, pull or check out there. Read from the base branch with `git show <base>:<path>`. When the local base is behind the merges, read through the host's CLI or ask the user to update the checkout.
+The code repository is read-only for this skill, exactly as the context repository is for the implementation loop: never write, commit, stash, fetch, pull or check out there. Read from the base branch with `git show <base>:<path>`, or, for a work item closed out early, from the commit before the removal. When the local base is behind the merges, read through the host's CLI or ask the user to update the checkout.
 
 | Source | Gives |
 |---|---|
@@ -84,7 +86,7 @@ A bet dropped while `in delivery` closes here. Its outcome log records what merg
 
 ### 7. Report
 
-Report the bet's result and status, the files changed, the questions still open with what each blocks, and the next step: the next bet on the board, a reshape, or the milestone exit check with `planning-product-roadmaps`. Leave committing to the user unless the project instructions or the user say otherwise; one close is one commit.
+Report the bet's result and status, the files changed, the questions still open with what each blocks, and the next step: the next bet on the board, a reshape, or the milestone exit check with `planning-product-roadmaps`. After writing `done` or `dropped`, tell the user the code repository can now close out the work item, because the context side no longer reads its planning folder. A `built`, `partial` or `stopped` result leaves that folder in place, because the next close reads it. Leave committing to the user unless the project instructions or the user say otherwise; one close is one commit.
 
 ## Audit
 
@@ -97,8 +99,9 @@ Run the checks in [drift audit](references/drift-audit.md) over the whole reposi
 - Freshness: stale verified-on dates in `architecture/ecosystem.md`, and bets `in delivery` with no activity on the host.
 - Placement: facts kept in two places, and stable files linking to volatile ones.
 - Contracts: a contract version consumed by a `ready` or `in delivery` bet that is not `accepted`.
+- Research: committed notes that no file cites and that record no verdict.
 
-Fix mechanical findings in place: indexes, unambiguous links, counts. Ask about every substantive one. Report with the [audit report template](templates/audit-report.md), ranked by severity, with every check that could not run named as not checked.
+Fix mechanical findings in place: indexes, unambiguous links, counts. Ask about every substantive one. Report with the [audit report template](templates/audit-report.md), ranked by severity, with every check that could not run named as not checked. Deliver the report in the conversation and leave it uncommitted: the fixes and the homes of deferred findings are what a later session needs, and a saved report goes stale with the next change. Give each finding the user defers a home a later session reads, as the drift audit says: the registers for a real product risk or open question, otherwise an issue on the context repository's host.
 
 ## When a sibling skill is missing
 

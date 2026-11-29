@@ -12,7 +12,7 @@ A design home is where a project keeps its designs as the source of truth. It ha
 - **Platforms:** one folder per platform.
 - **Views:** one folder per view, inside its platform.
 
-Pages link the shared files instead of copying them, so a change to a foundation reaches every page that links it. This skill keeps the home's layout coherent and checks it after every change. Shared files change only with the user's agreement.
+Pages link the shared files instead of copying them, so a change to a foundation reaches every page that links it. The home is long-lived: it stays committed in the project's repository, because every later design change starts from it. The staging copy for the tree check is the only thing this skill writes outside it, and it is deleted afterwards. This skill keeps the home's layout coherent and checks it after every change. Shared files change only with the user's agreement.
 
 ## Read the home first
 

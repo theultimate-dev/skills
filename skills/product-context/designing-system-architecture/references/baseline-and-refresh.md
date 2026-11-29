@@ -77,6 +77,16 @@ Run when `planning-product-roadmaps` opens the next version.
 
 The work item's `roadmap.md` is the implementation loop's plan of PR slices in the code repository; it is not this repository's `roadmap/`.
 
+Read the work item's `spec.md` and `roadmap.md` from the code repository's base while the work item is open, as `git -C <code> show <base>:<folder>spec.md`. `<folder>` is `docs/product-engineering/<work-item-slug>/` by default, or the place where the code repository keeps its specs. Once the work item is finished, the code side's close-out removes the folder. When the base tree lacks it, read the files from the commit before the removal:
+
+```bash
+git -C <code> log --diff-filter=D --format=%H -1 <base> -- <folder>   # the removal commit
+git -C <code> ls-tree -r --name-only <that sha>^ -- <folder>          # lists spec.md when this is the work item
+git -C <code> show <that sha>^:<folder>spec.md
+```
+
+When that parent does not hold the work item's files, ask the user which commit to read rather than guess.
+
 Then:
 
 1. Flip each delivered element from `planned` to `built`. An element delivered in part keeps `planned` and gains a line saying what is built.

@@ -2,7 +2,7 @@
 
 Status: planned
 
-<!-- Status is planned, in progress or done. The plan's first slice sets in progress, and the PR that completes this plan's last slice sets done in that same PR. Plan files hold no PR links: live PR state is read from the host by branch name, never written here. Delete this comment. -->
+<!-- Status is planned, in progress or done. The plan's first slice sets in progress, and the PR that completes this plan's last slice sets done in that same PR. The work item's close-out removes this file once every slice has merged; git history keeps it. Plan files hold no PR links: live PR state is read from the host by branch name, never written here. Delete this comment. -->
 
 Spec: `spec.md` · Roadmap: `roadmap.md`
 Requirements: [R1, R3]

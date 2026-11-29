@@ -14,7 +14,7 @@ This is stage 6 of the product-engineering loop. It runs without the user, once 
 - The `## Verification` section of `docs/product-engineering/<work-item-slug>/spec.md`: the contract agreed at G3, one row per acceptance criterion.
 - The plan in `plans/NN-slug.md`: which criteria this slice delivers.
 
-It writes a `## Verification` report for the PR body, or `verification.md` in the work-item folder when there is no PR.
+It writes a `## Verification` report for the PR body, or `verification.md` in the work-item folder when there is no PR. That folder serves the work item while it is open, and its close-out removes it with `verification.md` in it, so a lesson a later session needs about verifying the project goes into the profile.
 
 Run this stage in a fresh context when the host has parallel agents or subagents: give the verifier the contract, the profile, the branch and the SHA, not the implementer's reasoning. When the implementer verifies its own work, the report says so.
 
@@ -33,7 +33,7 @@ Run this stage in a fresh context when the host has parallel agents or subagents
 
 The verifier never commits. Only `implementing-plans` commits code and planning files.
 
-1. Run `git status --porcelain`. Ignore only this work item's own `verification.md` and `review.md`, which `implementing-plans` commits with its next commit. When it shows any other change, stop and return the list to `implementing-plans`; without that skill, show the list to the user. Never commit, stash or discard them: an uncommitted tree ties the evidence to nothing.
+1. Run `git status --porcelain`. Ignore only this work item's own `verification.md` and `review.md`, which `implementing-plans` commits with its next commit and the close-out removes with the folder. When it shows any other change, stop and return the list to `implementing-plans`; without that skill, show the list to the user. Never commit, stash or discard them: an uncommitted tree ties the evidence to nothing.
 2. Check out the branch you were given, and confirm `git rev-parse HEAD` equals the SHA you were given. When they differ, stop and return both SHAs. When the user asked directly and named no branch or SHA, verify the current `HEAD`: record its full SHA and the branch name.
 3. Every result in the report belongs to that SHA. When any commit lands after a check ran (a repair, a review fix, a rebase), that check is stale. Rerun every check whose code path, dependencies, configuration or data the new diff touches (`git diff --stat <old-sha>..<new-sha>`). A rebase onto a moved base reruns everything. Carry forward only checks the diff cannot affect, and mark each one "carried from" with the old short SHA.
 
@@ -115,7 +115,7 @@ Where it goes:
 
 - No PR yet: hand the section to `shipping-pull-requests`, or to the user, for the PR body.
 - A PR is open: replace its `## Verification` section and keep the rest of the body. Inside the loop, return the section to the coordinator, which makes this edit; a verifier dispatched by a coordinator stays read-only toward the PR. Detect the host from the git remote. With GitHub, read the body with `gh pr view <number> --json body` and write it back with `gh pr edit <number> --body-file <file>`; the GitLab or other host equivalent applies.
-- No PR will be opened: write `docs/product-engineering/<work-item-slug>/verification.md`.
+- No PR will be opened: write `docs/product-engineering/<work-item-slug>/verification.md`. It stays while the work item is open and goes with the folder at its close-out.
 
 ### 9. On a failure or a block
 
@@ -149,6 +149,8 @@ Any `blocked` row other than `blocked (human eye)` stops the slice before its PR
 | Refactor | Rerun the characterization tests and before-and-after journeys captured on the base. Any observable difference fails, unless `spec.md` lists it |
 | New app | Run the `verify` entry point from a clean clone, and drive the walking skeleton's journey end to end |
 | Spike | No report. Record what was run and observed in the findings; a spike is never marked verified |
+| Final-state slice, on a bet | No ACs and no app to start. Run its one check row on the head: `git diff --name-only <base>...HEAD` lists only files in the work item's folder |
+| Close-out slice | No ACs and no app to start. Use the work item's folder and profile path wherever the project keeps them (`docs/product-engineering/<work-item-slug>/` and `docs/product-engineering/verification-profile.md` by default). Run its check rows on the head: the folder is gone (`git ls-tree -d HEAD <folder>` prints nothing), the profile is still there (`git cat-file -e HEAD:<profile>`), and no link in the files that stay resolves into the folder: resolve repository-relative and file-relative links (a Markdown target against the linking file's directory), with the project's link checker when it has one; `git grep -n -F '<work-item-slug>' HEAD` only helps find candidates, and a link pinned to a commit SHA is allowed |
 
 ## Hand back
 

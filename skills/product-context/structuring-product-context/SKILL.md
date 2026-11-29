@@ -31,9 +31,11 @@ Start every mode the same way:
 | `decisions/` | Product and architecture decision records, with an index | Append-only |
 | `roadmap/` | Versions, version briefs, milestones, bets, the risk and open-question registers | Often |
 | `design/<initiative>/` | Product and design work for one initiative, prototypes included | Per initiative |
-| `research/` | Dated evidence | Append-only |
+| `research/` | Dated evidence that other files cite, verdicts, migration maps | Append-only |
 
-The house rules keep it coherent: one home per fact; volatile files link to stable ones, never the reverse, though a plain-text ID may record provenance; IDs are permanent; indexes are derived; accepted decisions are superseded, never edited; research is evidence, not truth; point at the code, never copy it; Markdown only, except prototypes under `design/`; code repositories only read. Read [layers and rules](references/layers-and-rules.md) for the tree, the ID formats, the statuses and the reading order per task before writing anything.
+A research note is committed when a file that stays cites it (a layer file, a decision, a bet's context pack), or when it records a verdict that stops the same question being asked again; the migration map is kept too. Other research stays in a working folder the repository ignores, or in a folder outside it, because a note nothing cites goes stale and misleads the agents that search the tree.
+
+The house rules keep it coherent: one home per fact; volatile files link to stable ones, never the reverse, though a plain-text ID may record provenance; IDs are permanent; indexes are derived; accepted decisions are superseded, never edited; research is evidence, not truth, committed only as above; point at the code, never copy it; Markdown only, except prototypes under `design/`; code repositories only read. Read [layers and rules](references/layers-and-rules.md) for the tree, the ID formats, the statuses and the reading order per task before writing anything.
 
 ## Create
 

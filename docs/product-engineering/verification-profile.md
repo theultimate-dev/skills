@@ -3,6 +3,7 @@
 Confirmed: 2026-10-24 at commit f401cae
 Re-confirmed: 2026-10-25 at commit fc87115. Since f401cae, only `evaluations/` changed, adding the transcript scan and the `harbor-` fixtures listed below. The validator reported "0 errors, 0 warnings" in 0.09 s. Re-probed: Chrome 155.0.8059.85 headless (`file://` and HTTP DOM dumps, a screenshot, and the CSS parser's `replaceSync()`), `python3 -m http.server`, a Haiku subagent, and the transcript scan in both directions
 Re-confirmed: 2026-11-17 at commit 396ba72, and the validator again after the rebase onto 74a0a63 ("0 errors, 0 warnings"). Since fc87115, `scripts/validate.py`, `.github/workflows/` and `evaluations/` changed with later work items; the validator reported "0 errors, 0 warnings" in 0.1 s. Chrome is now 157.0.8103.79. Newly probed: Playwright 1.55.1 for Node, installed in a scratchpad folder, driving the installed Chrome and its own WebKit 26.0 build on a `file://` page that loads Mermaid 12.3.0 from its pinned CDN address (`PASS draw`, one `svg`), and the same page with every network request refused (`FAIL lib: not loaded`, no crash). Playwright's Firefox build did not start on macOS 27.2.1; the installed Firefox 160.0.1 wrote a headless screenshot of the same page
+Added: 2026-11-29, when the `software-architecture` work item was closed out: the rows for a skill's shell script and for GitHub's rendering, the gist exception under Default limits, and the classification of scan flags under Harness gaps. They come from that work item's G3 probes and pull request #33, and were not probed again.
 Re-check when these paths change: `scripts/validate.py`, `.github/workflows/`, `evaluations/`, the installed Chrome version
 
 Names only. A secret value never appears in this file. Mark anything not yet confirmed by a run as `unconfirmed`, and anything designed but not built as `planned`.
@@ -61,6 +62,8 @@ None.
 | Drive a real browser interactively | Playwright 1.55 for Node, installed with `npm i playwright` in a scratchpad folder outside any checkout, launched with `channel: 'chrome'` for the installed Chrome, or as `webkit` after `npx playwright install webkit` | Loaded a `file://` page, read its `#results` text, counted its `svg` elements and its requests, and aborted every request for the no-network case | 2026-11-17 |
 | Screenshot a page in Firefox | Firefox 160.0.1 (installed with Homebrew), from a terminal outside the agent's sandboxed shell: `/Applications/Firefox.app/Contents/MacOS/firefox --headless --no-remote -profile <new temporary folder> --window-size <w>,<h> --screenshot <png> <url>`. Firefox must have been opened once by the user. Playwright's own Firefox build 1490 times out at launch on macOS 27.2.1 | The screenshot of a `file://` page that loads Mermaid 12.3.0 from the CDN showed `PASS draw`, `DONE 1/1` and the diagram | 2026-11-17 |
 | Read screenshots | The agent's image-reading file tool | Read the Firefox screenshot and a Chrome screenshot of five diagrams | 2026-11-17 |
+| Run a skill's shell script on macOS and Linux | macOS's `/bin/bash` 3.2 in a scratch folder, and `bash` in a Linux container (`debian:stable-slim`, bash 5.2 with GNU tools). On this machine Colima runs the container; start it for the check and stop it afterwards | `drawing-architecture-views/scripts/build-page.sh` in both: first build, an identical second run, a rebuild after a change, an addition and a deletion, and a path with a space | 2026-11-17 |
+| See how GitHub draws a Markdown file | A secret gist with fictional content (`gh gist create`), opened in a browser and deleted in the same check. GitHub draws Mermaid only for content it hosts | A fictional view whose flowchart labels are quoted and use `<b>` and `<br/>`: the gist's diagram frame held a drawn `svg` with 3 `b` and 3 `br` elements, and the gist was deleted | 2026-11-17 |
 
 Another host or machine may expose different tools. Probe before use. A tool with the same capability may replace one listed here; the report names the tool actually used.
 
@@ -76,7 +79,7 @@ Another host or machine may expose different tools. Probe before use. A tool wit
 ## Default limits
 
 - Data the agent may reset: only scratchpad folders it created.
-- Outbound side effects: none. Fixtures use only local files and reserved `example.com` URLs that no check fetches.
+- Outbound side effects: none, except a secret gist with fictional content for a GitHub rendering check, when the user agrees to it for the work item, deleted in the same check. Fixtures use only local files and reserved `example.com` URLs that no check fetches.
 - Load: none.
 - Every server binds to `127.0.0.1` and is stopped when the check ends.
 
@@ -85,4 +88,5 @@ Another host or machine may expose different tools. Probe before use. A tool wit
 - Playwright is not a repository dependency; a session that needs to click installs it in a scratchpad folder.
 - Firefox is observed by screenshot only; no tool clicks in it.
 - No CI job runs browser checks. Template checks rerun by hand from `evaluations/product-design/`.
+- The transcript scan flags every shell command that does not start with an absolute `cd` into the run folder, so a real trial rarely prints `CLEAN`. Since 2026-11-18 a grader that wrote none of the work, on another vendor's model, classifies each flagged line with the call quoted: a path inside the run folder, one of the harness's own files, or a real read, write or command outside the run folder or a call to another skill, agent or web tool. Only the third kind voids the run, and the report gives the counts per trial.
 - A subagent's shell starts in the main checkout, and the host loads the installed product-design plugin at its released text. Accepted: trials stage the candidate outside any checkout and void any run whose transcript reaches outside it. A subagent still receives the session's project instructions, which hold none of the skill text under test.

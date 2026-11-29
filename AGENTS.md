@@ -31,6 +31,7 @@ Layout
 - `SKILL.md` lives only at `skills/<category>/<skill>/SKILL.md`. One skill belongs to one category.
 - A category directory holds its skill directories, one `CHANGELOG.md`, and optionally one `README.md`, nothing else. The README's images live in `visuals/<category>/`, never in the category.
 - Every category has a plugin entry in `marketplace.json` with the same name, listing all of its skills as `./skills/<category>/<skill>` paths.
+- A file stays in the repository only while a person or an agent needs it in a later session ([0023](decisions/0023-keep-what-later-sessions-need.md)). Kept: `decisions/`, `evaluations/`, `docs/product-engineering/verification-profile.md` and an open work item's folder under `docs/product-engineering/`. Not kept: working notes, briefs and reviews, which go in `specifications/` (ignored by `.gitignore`), and a finished work item's folder, which the product-engineering loop's close-out removes.
 
 Commits and changelogs
 - Conventional Commits, description in the imperative mood, lowercase, no trailing period. Scope is the category or the skill: `feat(foundations): add …`, `fix(release-process): correct …`. A breaking change carries `!` and a `BREAKING CHANGE:` footer. Renaming or removing a skill, or moving it out of its category, is breaking for its plugin; renaming or removing a category is breaking for the marketplace: `feat(foundations)!: …`.

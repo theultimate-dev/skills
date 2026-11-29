@@ -63,7 +63,7 @@ Consequences:
 - [What becomes easier or harder]
 - [A risk to watch, and what exposes it early]
 - Revisit if: [the condition that would reopen this choice]
-- Decision record: [path, or "none: not consequential"]
+- Decision record: [path | "none: not consequential" | no decision log, declined by the user on YYYY-MM-DD: "[the user's words]"; at the close-out it moves to [the home the user named]]
 ```
 
 When the user delegated the choice, the agreement line reads: `Chosen: [name]. Chosen by delegation at G2, [YYYY-MM-DD]: "[the user's words]"`. When the request named the approach, it reads: `Chosen: [name]. Named in the request, [YYYY-MM-DD]: "[the user's words]"`, and G2 only checks it against the ACs. When only one approach was sensible, the rejected alternatives list each discarded idea with the constraint or criterion that ruled it out.

@@ -16,7 +16,9 @@ Capture the intended audience, problem, desired outcome, boundaries, and unresol
 
 For an existing product, establish whether this initiative preserves, evolves, or replaces its visual language. Infer this from explicit instructions already given; otherwise ask with concrete implications. Carry the choice forward, including any approved exceptions.
 
-Read [workflow and milestones](references/workflow.md) to choose the next useful phase. Adopt existing artifact locations. Otherwise use `docs/product-design/<initiative>/` in the target project and the [discovery index](templates/discovery-index.md). The path is an output convention, not an installation requirement.
+Read [workflow and milestones](references/workflow.md) to choose the next useful phase. Adopt existing artifact locations. Otherwise use `docs/product-design/<initiative>/` in the target project for the files the project commits, and the [discovery index](templates/discovery-index.md) as working memory. The path is an output convention, not an installation requirement.
+
+Keep in the repository only what a later session needs. The product brief, the UX specification and the implementation handoff, with the refined prototype and notes the handoff cites, are files the project commits; they stay until engineering has imported them, and can then be removed, because the engineering spec carries them. The discovery index, direction comparisons and direction sketches are working material for this initiative's decisions: keep them in an untracked folder that the project ignores, named from the project's instructions, or outside the repository, because they go stale and would mislead a later reader. A design home is long-lived and stays committed.
 
 ## Coordinate by outcome
 
@@ -44,7 +46,7 @@ Three sketches are the default for unresolved visual direction, not a ritual for
 
 Keep the index small: current artifacts, approved choices, assumptions, unresolved questions, and next action. Give each requirement a stable local identifier when needed for traceability. Other artifacts reference the requirement instead of copying its text everywhere.
 
-When a prototype reveals a problem, revise affected requirements or flows first, then update the direction, prototype, and handoff as needed. Mark a prior approval as needing review only where the change invalidates it. Retain rejected directions and the reasons they were rejected when useful for future decisions.
+When a prototype reveals a problem, revise affected requirements or flows first, then update the direction, prototype, and handoff as needed. Mark a prior approval as needing review only where the change invalidates it. When a rejected direction and its reason would help a future decision, record both in a decision record, in the project's decision log or wherever the project records decisions; then the rejected direction's files can go.
 
 ## Finish
 
