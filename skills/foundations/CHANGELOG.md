@@ -8,6 +8,8 @@ Releases are tagged `foundations--vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
 ### Added
 
 - `working-folders` skill: keeps briefs, research, reviews and drafts out of git and still within reach. It adds the rule to your `AGENTS.md` or `CLAUDE.md`, ignores one working folder (`specifications/` by default, or the one your repository already uses), and keeps its files in one store outside every linked worktree: by default the main checkout's own folder, which every other checkout reaches through a symbolic link, so removing a worktree no longer deletes them. A bundled script links a checkout, with a dry run. It links an empty checkout on its own; moving an existing folder's files into the store waits for `--move-files`, and replacing a link for `--relink`, which the skill uses only on your yes. It stops before any change on a collision, on tracked files, on a link inside the folder that would change, and on a store inside a worktree, the git directory, a submodule's superproject or anywhere else in the main checkout than its own folder, and it tells a missing ignore line from a trailing slash or a branch that predates the line. The skill also audits what is already committed into a keep, extract or remove map you approve before anything changes, with an exact destination for each file it moves; checks a piece of work before its pull request, including new files and symbolic links; tells agents to search the working folder by its path, since repository-wide searches may skip it; and explains the ways to mention working files to your agent, with dated notes on what each harness documents and what was tested, setting none of them up without your yes.
@@ -44,7 +46,8 @@ Releases are tagged `foundations--vX.Y.Z`.
 - Two skills: `decision-records` keeps a project's decision log, `release-process` keeps its changelog and cuts tagged releases.
 - `release-process` also handles repositories whose components, such as packages or plugins, are versioned independently. Each component gets its own changelog and `name--vX.Y.Z` tags, and one release commit can release several components. A second workflow template releases both root `vX.Y.Z` tags and component tags, and can be run by hand for a tag GitHub skipped.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/foundations--v0.2.2...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/foundations--v0.3.0...HEAD
+[0.3.0]: https://github.com/theultimate-dev/skills/compare/foundations--v0.2.2...foundations--v0.3.0
 [0.2.2]: https://github.com/theultimate-dev/skills/compare/foundations--v0.2.1...foundations--v0.2.2
 [0.2.1]: https://github.com/theultimate-dev/skills/compare/foundations--v0.2.0...foundations--v0.2.1
 [0.2.0]: https://github.com/theultimate-dev/skills/compare/foundations--v0.1.1...foundations--v0.2.0

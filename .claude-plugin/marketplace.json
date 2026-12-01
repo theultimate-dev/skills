@@ -8,7 +8,7 @@
   },
   "metadata": {
     "description": "The Ultimate Dev skills catalog",
-    "version": "0.6.1"
+    "version": "0.6.2"
   },
   "plugins": [
     {
@@ -27,7 +27,7 @@
     {
       "name": "foundations",
       "description": "What every project needs regardless of stack: decision records that people and agents can read, releases with a changelog and a tag on main, and one ignored working folder that every worktree shares, so working material stays out of git and within reach.",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "source": "./",
       "strict": false,
       "license": "MIT",
