@@ -18,6 +18,10 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+### Added
+
+- Evaluation scenarios for `working-folders` in `evaluations/foundations/`: setting up a fresh repository, adopting one whose working folder is ignored with a trailing slash and has a colliding file, linking a new worktree, auditing committed working material with durable facts buried in a research note, the close-out check, and the mention question answered without setting anything up. A fixture script builds each repository with its worktrees, a manifest of every working file and the end state the scenario requires, and a check script grades the required links and store, the ignore pattern, and whether each working file survived at its path or an allowed rename. The pass criteria also require the person's yes, in the transcript, before every run that moves files or replaces a link. No agent trials have run yet.
+
 ## [0.6.1] - 2026-11-29
 
 ### Added
