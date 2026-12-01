@@ -18,9 +18,16 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-01
+
 ### Added
 
 - Evaluation scenarios for `working-folders` in `evaluations/foundations/`: setting up a fresh repository, adopting one whose working folder is ignored with a trailing slash and has a colliding file, linking a new worktree, auditing committed working material with durable facts buried in a research note, the close-out check, and the mention question answered without setting anything up. A fixture script builds each repository with its worktrees, a manifest of every working file and the end state the scenario requires, and a check script grades the required links and store, the ignore pattern, and whether each working file survived at its path or an allowed rename. The pass criteria also require the person's yes, in the transcript, before every run that moves files or replaces a link. No agent trials have run yet.
+
+### Changed
+
+- Plugins released with this version:
+  - `foundations` [0.3.0](https://github.com/theultimate-dev/skills/releases/tag/foundations--v0.3.0): the new `working-folders` skill keeps briefs, research, reviews and drafts out of git in one ignored folder that every worktree shares through a link, so removing a worktree no longer deletes them, and audits what is already committed into a map you approve.
 
 ## [0.6.1] - 2026-11-29
 
@@ -234,7 +241,8 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 - Published releases are immutable: their archives, `checksums.txt` and tag cannot change after publication.
 - The CI and release workflows run `actions/checkout` pinned to a full commit SHA, and Dependabot proposes updates to it weekly.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/theultimate-dev/skills/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/theultimate-dev/skills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/theultimate-dev/skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/theultimate-dev/skills/compare/v0.4.2...v0.5.0
