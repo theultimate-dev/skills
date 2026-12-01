@@ -176,7 +176,7 @@ For the person, explain the options with their cost and let them choose; set up 
 | Un-hide every ignored file in the picker | One setting, but the picker then offers every ignored file: dependencies, build output, local secrets |
 | A negation such as `!/specifications/` in `.ignore` or the harness's own ignore file | In the main checkout, where the store is a real folder, every search that honours the file finds the working folder again, stale research included. In a linked worktree, tools that do not follow links still miss it, so it often does not help there |
 
-Recommend against the ignore-file negation unless the person accepts that searches will find the folder again. Check the harness's current documentation before you set up a picker or a setting from it.
+Recommend against the ignore-file negation unless the person accepts that searches will find the folder again. What each harness documents, what was observed and what is untested, with dates and pages, is in [references/harness-notes.md](references/harness-notes.md). Check the harness's current documentation before you set up a picker or a setting from it.
 
 ## When you cannot run commands
 
@@ -195,5 +195,6 @@ In a client without a shell or without the repository at hand, hand over the `.g
 |---|---|
 | [references/store-and-links.md](references/store-and-links.md) | Choosing the store, the link form and the ignore pattern; moving a repository or a store; what `git worktree remove`, `git clean` and `git stash` do to the folder |
 | [references/audit.md](references/audit.md) | Running the audit and carrying out its map |
+| [references/harness-notes.md](references/harness-notes.md) | How search, file listing and mentions in a given harness treat ignored files and links, dated |
 | [templates/instruction-lines.md](templates/instruction-lines.md) | The lines for `AGENTS.md` or `CLAUDE.md` |
 | [templates/audit-map.md](templates/audit-map.md) | The map the audit fills and the person approves |
