@@ -11,6 +11,7 @@ Reviewed 2026-09-16, except sections that give their own review date. Model beha
 - Claude Haiku 5.5
 - Claude Fable 5.1 and Mythos 5.1
 - Other current Claude models
+- GPT-6.3 Astra
 - GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, and GPT-6 Luna
 - GPT-5.x
 - Gemini 3.x
@@ -157,18 +158,42 @@ Unconfirmed for Haiku 5.5: the Haiku 4.5 line's need for more guidance and examp
 - Opus 4.6: more upfront exploration; replace blanket defaults with targeted tool instructions; a commit-to-an-approach line curbs re-deliberation; damp subagent use explicitly.
 - Haiku 4.5: benefits from more guidance and examples than the larger models; test the prompt on it separately.
 
+## GPT-6.3 Astra
+
+Reviewed 2026-12-13. From OpenAI's GPT-6.3 guide, model page, persistent reasoning, audio, and video guides, launch post, and system card (released 2026-12-11). Use this section instead of the GPT-6 one below: the push for more autonomy there was written for GPT-6 Astra, and OpenAI's evaluations find that GPT-6.3 Astra already acts more readily and takes more risk than GPT-6.2 Astra.
+
+- Start from the existing prompt. The guide suggests removing broad instructions about formatting, coding style, and frontend design one at a time, comparing each change on the same tasks at the production effort. Keep the conventions, design requirements, and output formats the application relies on.
+- Do not add a general bias-to-action instruction, and do not soften an approval rule that protects something. In the system card it works around blockers more often both when that is allowed and when it should stop and ask (29.3% against 17.4% for GPT-6.2 Astra, mostly low-stakes actions). Name the actions that need approval, and say that a block or denied permission on one of them means stop and ask. No source measures whether such wording changes the rate.
+- For unattended work, define how to verify the result and leave room to try different approaches. Separate the two kinds of change: it may change its approach within the task scope, and it checks with the user before substituting a different result. If a blocker affects only part of the task, have it finish the rest.
+- Ask the final report to name what it could not complete and why. Without the Codex developer prompt, which direct API requests do not get, it left out or misrepresented a known obstacle more often than GPT-6 Astra; with that prompt, substantially less often.
+- Where a wrong guess matters, ask it to state assumptions and mark what the user has not confirmed. It scored lower than GPT-6.2 Astra on stating assumptions, asking clarifying questions, and expressing uncertainty.
+- Where users push back on its work, the guide asks it to judge the feedback on its merits: defend reasoning that still holds, investigate when unsure, and acknowledge and correct a specific mistake.
+- If the application shows progress updates, say how often to send them and what to report, such as the plan up front, key findings, and changes of direction; it can skip routine updates while nothing changes. The guide's example cadence is roughly every 60 seconds.
+- When it turns internal notes into a message, give the audience and purpose, and have it leave out internal deliberation and background that reader should not see.
+- For code-driven animation, describe how things should move, present technologies such as WebGL or Blender as examples rather than requirements, and, if it can inspect the rendered sequence, ask it to check the motion between frames.
+- For audio, ask about the sound itself, such as tone, interruptions, or background noise, with no transcription step first. For long recordings split into clips, ask for timestamps relative to each clip, give the speaker roles you know, and have uncertain speakers marked unknown. Put the recording before the question.
+
+Outside the prompt:
+
+- Effort is `low`, `medium`, `high`, `xhigh`, or `max`; no source states the API default. When moving from GPT-6.2 Astra, OpenAI says most API settings, tools, and the effort level can stay the same; Pro mode and Ultrafast mode are not supported.
+- The GPT-6.2 guide requires the Responses API for tool calling and has `temperature`, `top_p`, and the log-probability parameters removed. The GPT-6.3 pages do not restate either, so treat both as carried over.
+- Persistent reasoning (Responses API, beta) lets it work for up to 24 hours per turn, for tasks where it can evaluate its own progress. It replaces effort: leave effort unset, set `reasoning.experimental.persistent.deadline` to `"24h"`, and include the hosted `clock` tool. It can raise token use and cost, so compare it with a fixed effort first. The prompt's part is a checkable goal and clear approval limits.
+- Audio goes in directly through the Responses API; video is read through the `video_read` tool. Suggest them only when the user's application can send those inputs.
+
+Unconfirmed for GPT-6.3 Astra: the GPT-6 notes on pauses caused by skills and AGENTS.md, heavy Markdown and stock phrases, unneeded testing, and low delegation; default response length (the GPT-6.2 guide calls that model more concise, while GPT-6.3 Astra's answers in one health evaluation ran longer); the verbosity setting; and the GPT-5.x adjustments.
+
 ## GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, and GPT-6 Luna
 
-Reviewed 2026-09-29. OpenAI's GPT-6 guide gives one set of prompts for the whole family. They address behaviour observed on GPT-6 Astra (released 2026-09-03), so they apply to Astra directly; for GPT-6.1 Sol (released 2026-09-29), GPT-6 Sol, and GPT-6 Luna (both released 2026-09-22) the guide offers them as a starting point to evaluate with your model and workload. OpenAI's Astra post adds the other direction: guidance that helps Sol or Luna may overconstrain Astra. Everything below except the model roles, the API settings, and the GPT-6.1 Sol system card findings was observed on Astra. OpenAI publishes no prompting guidance specific to GPT-6.1 Sol, GPT-6 Sol, or Luna.
+Reviewed 2026-09-29. These notes cover only the four models in the heading. GPT-6.3 Astra has its own section above; GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6.1 Terra have not been reviewed, so for those apply the portable core and say so in the report. OpenAI's GPT-6 guide gives one set of prompts for the whole family. They address behaviour observed on GPT-6 Astra (released 2026-09-03), so they apply to Astra directly; for GPT-6.1 Sol (released 2026-09-29), GPT-6 Sol, and GPT-6 Luna (both released 2026-09-22) the guide offers them as a starting point to evaluate with your model and workload. OpenAI's Astra post adds the other direction: guidance that helps Sol or Luna may overconstrain Astra. Everything below except the model roles, the API settings, and the GPT-6.1 Sol system card findings was observed on Astra. OpenAI publishes no prompting guidance specific to GPT-6.1 Sol, GPT-6 Sol, or Luna.
 
-Astra is OpenAI's most capable model, built for the hardest end-to-end work; the ChatGPT Models page says to give it the sources, templates, constraints, and checks that define a useful result. GPT-6.1 Sol, the newer Sol model, gives near-Astra performance at a lower cost for complex coding, computer use, and professional work; OpenAI suggests comparing it with Astra on your own tasks, and Codex recommends it for complex coding and agentic workflows. GPT-6 Sol is built for complex coding and agentic workflows. Luna is the family's most efficient model, for focused, high-volume tasks; the ChatGPT Models page names extraction, classification, transformation, and structured summaries. OpenAI's model-selection guides for the API and for ChatGPT Work and Codex suggest Luna at low effort for fine-grained edits, well-scoped problem-solving, and simple data extraction.
+GPT-6 Astra was OpenAI's most capable model at review, built for the hardest end-to-end work; the ChatGPT Models page says to give it the sources, templates, constraints, and checks that define a useful result. GPT-6.1 Sol, the newer Sol model, gives near-Astra performance at a lower cost for complex coding, computer use, and professional work; OpenAI suggests comparing it with Astra on your own tasks, and Codex recommends it for complex coding and agentic workflows. GPT-6 Sol is built for complex coding and agentic workflows. Luna is the family's most efficient model, for focused, high-volume tasks; the ChatGPT Models page names extraction, classification, transformation, and structured summaries. OpenAI's model-selection guides for the API and for ChatGPT Work and Codex suggest Luna at low effort for fine-grained edits, well-scoped problem-solving, and simple data extraction.
 
 API settings, all under Outside the prompt:
 
 - Effort: Astra and GPT-6.1 Sol support `low`, `medium`, `high`, `xhigh`, and `max`; neither supports `none` (on Astra it returns HTTP 400), and the guide says to use `low` instead. GPT-6.1 Sol does not support `minimal` either, and defaults to `medium`. GPT-6 Sol and Luna support `none` through `max`, with `medium` as the default. A request that used `minimal` starts at `low`. OpenAI's API pages state no default for Astra; for ChatGPT and Codex, OpenAI suggests starting Astra at Light, which is `low`, and notes that effort levels do not map exactly between model generations.
 - Tools: Astra and GPT-6.1 Sol support Chat Completions, but tool calling needs the Responses API. GPT-6 Sol and Luna support function calling in Chat Completions only at effort `none`; reasoning with tools needs Responses.
 - With effort above `none`, remove `temperature`, `top_p`, and `top_logprobs`, and also `logprobs` in Chat Completions or `message.output_text.logprobs` from `include` in Responses. Astra has no `none`, so this applies to every Astra request.
-- To change effort mid-conversation without losing the prompt cache, the harness adds a `configuration_update` item rather than changing the request-level effort. It works in standard, single-agent mode, and not together with automatic compaction or truncation.
+- To change effort mid-conversation without losing the prompt cache, the harness adds a `configuration_update` item rather than changing the request-level effort. It works in standard, single-agent mode, and, as rechecked on 2026-12-13, together with automatic compaction through `context_management`, but not with automatic truncation or the standalone `/responses/compact` endpoint.
 
 What changes from GPT-5.x, observed on Astra:
 
