@@ -18,10 +18,16 @@ Releases are tagged `prompt-engineering--vX.Y.Z`.
   - effort levels, persistent reasoning, and video input, as settings outside the prompt
 
   The notes also list which GPT-6 Astra advice no source confirms for GPT-6.3 Astra.
+- `improving-prompts` has notes for GPT-6.2 Astra and GPT-6.2 Sol, from OpenAI's GPT-6.2 guide, launch post, and system card. They cover:
+  - revisiting "be concise", because the models already write more concisely
+  - having unattended work continue on stated, reversible assumptions, with the stops to keep
+  - asking for obstacles to be reported, which GPT-6.2 Astra omits more often than GPT-6 Astra
+  - self-contained final answers, coding conventions, and frontend direction
+  - effort, where reusable instructions go in the Responses API, and why not to edit earlier conversation history
 
 ### Changed
 
-- The GPT-6 notes in `improving-prompts` now say which models they cover. GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6.1 Terra are not reviewed yet, so prompts for them get the model-neutral treatment.
+- The GPT-6 notes in `improving-prompts` now say which models they cover. GPT-6.1 Terra is not reviewed yet, so prompts for it get the model-neutral treatment.
 
 ### Fixed
 
