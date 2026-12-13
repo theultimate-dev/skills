@@ -18,6 +18,13 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-13
+
+### Changed
+
+- Plugins released with this version:
+  - `prompt-engineering` [0.5.0](https://github.com/theultimate-dev/skills/releases/tag/prompt-engineering--v0.5.0): `improving-prompts` has notes for GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol, so a prompt for one of them gets that model's own adjustments, such as firm approval rules for GPT-6.3 Astra and encouragement to carry on for GPT-6.2.
+
 ## [0.6.2] - 2026-12-01
 
 ### Added
@@ -241,7 +248,8 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 - Published releases are immutable: their archives, `checksums.txt` and tag cannot change after publication.
 - The CI and release workflows run `actions/checkout` pinned to a full commit SHA, and Dependabot proposes updates to it weekly.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.2...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.3...HEAD
+[0.6.3]: https://github.com/theultimate-dev/skills/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/theultimate-dev/skills/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/theultimate-dev/skills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/theultimate-dev/skills/compare/v0.5.0...v0.6.0
