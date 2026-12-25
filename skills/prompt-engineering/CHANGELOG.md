@@ -8,6 +8,30 @@ Releases are tagged `prompt-engineering--vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- `improving-prompts` has notes for Claude Opus 5.6, from Anthropic's prompting guide, migration pages, and system card. They cover:
+  - keeping Opus 5.5 prompts and changing them only for a behaviour you see
+  - too many check-ins, terse detailed work, reading more than a task needs, and stating a plan before acting
+  - number-only answers, strict word limits, visual polish, and time estimates
+- `improving-prompts` has notes for Claude Sonnet 5.6, from the same kinds of sources. They cover:
+  - formatting rules that now do more than intended, and persona rules that need reinforcing
+  - questions, unrequested changes, incomplete final reports, and long web research
+  - prompt text that reduces thinking, which did not work reliably on Sonnet 5.5
+  - memory notes, compaction summaries, computer use, and webpage edits
+- `improving-prompts` has notes for Gemini Helium, from Google's migration and API pages, model card, and safety report. They cover JSON output, text before tool calls, reasoning requests, guessing without search, and settings that changed from Gemini Hydrogen.
+
+### Changed
+
+- The Gemini 3.x notes in `improving-prompts` now say to remove sampling parameters for Gemini 3.5 Flash and later, and to use structured outputs for complex JSON. They no longer stand in for newer Gemini models.
+- The GPT-6.3 Astra notes in `improving-prompts` give its default effort for text requests without tools, `medium`, which OpenAI has since documented. The GPT-6.2 notes were rechecked and stay as they were.
+- For strict length limits and for reducing thinking, `improving-prompts` now looks for the target model's own published advice first.
+
+### Fixed
+
+- `improving-prompts` no longer says that Sonnet 5, Opus 4.8, and Sonnet 4.6 track their remaining context, or that structured outputs are unavailable on Amazon Bedrock for Sonnet 5.5 and Haiku 5.5. The advice to add a compaction-awareness line for those three models is gone with it.
+- The Haiku 5.5 notes in `improving-prompts` now say to remove requests to write out its private reasoning, because they can be declined.
+
 ## [0.5.0] - 2026-12-13
 
 ### Added

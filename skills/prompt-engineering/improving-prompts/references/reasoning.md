@@ -18,7 +18,7 @@ If thinking fires too often, typically under a large system prompt, a trigger ru
 Thinking adds latency and is worth it only when it will improve the answer, typically for problems that need multistep reasoning. When in doubt, respond directly.
 ```
 
-Where the provider says lowering effort reduces thinking more reliably than prompt text, lower the effort under Outside the prompt before adding a trigger rule. Where it reports that removing "think carefully" lines from a chat system prompt made replies start sooner without a clear loss of quality, propose removing them rather than adding the general instruction above (see the model family notes).
+Where the provider says lowering effort reduces thinking more reliably than prompt text, lower the effort under Outside the prompt before adding a trigger rule. Where the provider publishes its own text for reducing thinking on that model, use that text instead of the rule above and keep its exceptions; Anthropic, for example, exempts multistep arithmetic on Claude Sonnet 5.6, where asking for a direct answer can cause mistakes. Where it reports that removing "think carefully" lines from a chat system prompt made replies start sooner without a clear loss of quality, propose removing them rather than adding the general instruction above (see the model family notes).
 
 ## Manual chain of thought
 
