@@ -18,6 +18,13 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-25
+
+### Changed
+
+- Plugins released with this version:
+  - `prompt-engineering` [0.6.0](https://github.com/theultimate-dev/skills/releases/tag/prompt-engineering--v0.6.0): `improving-prompts` has notes for Claude Opus 5.6, Sonnet 5.6, Fable 5.2 and Mythos 5.2, and for Gemini Helium and Gemini 4 Hydrogen, Neon and Carbon, so a prompt for one of them gets that model's own adjustments, such as fewer needless check-ins for Opus 5.6 and structured outputs instead of raw JSON for Helium.
+
 ## [0.6.3] - 2026-12-13
 
 ### Changed
@@ -248,7 +255,8 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 - Published releases are immutable: their archives, `checksums.txt` and tag cannot change after publication.
 - The CI and release workflows run `actions/checkout` pinned to a full commit SHA, and Dependabot proposes updates to it weekly.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.3...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.4...HEAD
+[0.6.4]: https://github.com/theultimate-dev/skills/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/theultimate-dev/skills/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/theultimate-dev/skills/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/theultimate-dev/skills/compare/v0.6.0...v0.6.1
