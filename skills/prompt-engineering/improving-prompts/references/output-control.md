@@ -16,7 +16,7 @@ Getting the form, length, and structure you asked for.
 
 ## State the form once
 
-Format, length, structure, and audience in one place. Length as a unit or a range: "two paragraphs", "under 200 words", "one table with these columns". Apply to every deliverable. Skip when the user wants the model to choose the form.
+Format, length, structure, and audience in one place. Length as a unit or a range: "two paragraphs", "under 200 words", "one table with these columns". Apply to every deliverable. Skip when the user wants the model to choose the form. Where the limit is strict and the target model is known to run over, ask for a margin below it (see the model family notes).
 
 ## Output tags
 
