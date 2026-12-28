@@ -85,11 +85,12 @@ On a PR the loop did not open, run nothing from its head (install, build, tests,
 
 | Severity | Means | Examples | What happens |
 |---|---|---|---|
-| `blocking` | The PR must not merge with it open. | An AC unimplemented or broken; an exploitable vulnerability; data loss or corruption; a crash on a supported path; a test that asserts the wrong behavior; an in-scope AC with no observed check. | Fixed in this PR. Only the user can waive it, in their own words, and a waived blocking finding makes the PR `human`. |
-| `should-fix` | A confirmed problem that breaks no AC but has a real cost. | A defect on an edge path; a broken written project rule; a material inefficiency at the expected scale; a duplicate of an existing utility; a weak test that a named wrong implementation passes. | Fixed in this PR, or deferred to a tracked issue with a reason. |
+| `blocking` | A defect with a real effect that this change ships or makes reachable, on any path, edge paths included. The PR must not merge with it open. | An AC unimplemented or broken; a wrong result; an exploitable vulnerability; data loss, corruption or exposure; a crash or a hang; a broken project rule that the project marks mandatory; a test that asserts the wrong behavior; an in-scope AC with no observed check. | Fixed in this PR. Only the user can waive it, in their own words, and a waived blocking finding makes the PR `human`. |
+| `should-fix` | A confirmed weakness with a cost, and none of the effects above. | A broken project rule that is not marked mandatory; an inefficiency at the expected scale that no budget covers; a duplicate of an existing utility; a weak test that a named wrong implementation passes, while the behavior itself was observed to be right. | Never affects the verdict, and never starts a repair or a review round. Fixed along with a blocking finding when a repair runs anyway, otherwise listed as open, or deferred to a tracked issue. |
 | `nit` | An improvement with no defect behind it. | A clearer name within the rules; a tighter idiom; a better assertion message. | Optional. Never affects the verdict. |
 
 - A confirmed defect in changed code is never a nit.
+- Decide between `blocking` and `should-fix` by the effect, not by how likely the path is or which lens found it. When you can name the input or state that gives a user a wrong result, a hole, lost data, a crash or a hang, the finding is `blocking`. In an area that makes a PR `human` by default, an unlikely trigger still counts.
 - Severity follows consequence, not the size of the diff or the effort of the fix. A one-line missing ownership check is blocking. A 400-line mechanical rename may carry only nits.
 - A defect in code the diff does not touch becomes a follow-up issue. It does not affect the verdict unless the change makes it reachable or worse.
 - An unconfirmed finding carries the severity it would have if confirmed, so the reader knows what is at stake. An unconfirmed `blocking` finding blocks APPROVE; other unconfirmed findings do not count toward the verdict.
@@ -121,7 +122,7 @@ The project's pull request policy and the autonomy contract can add areas to the
 
 ## Verdict
 
-- `APPROVE` only when no confirmed `blocking` or `should-fix` finding and no unconfirmed `blocking` finding is open. A should-fix deferred to an issue with a link counts as not open. Settle an unconfirmed blocking finding with a check before the next round.
+- `APPROVE` when no confirmed and no unconfirmed `blocking` finding is open. Open should-fix findings and nits are listed in the review and do not hold it back. Settle an unconfirmed blocking finding with a check before the next round.
 - `REQUEST CHANGES` otherwise.
 - The verdict names the head SHA it was given on. Any later push voids it.
 - A review that ran one lens at the user's request gives findings and no verdict.
@@ -163,7 +164,7 @@ The merge gate counts only the latest review posted by the authorizing account w
 - Close a finding only after a recheck: read the fix, rerun the trigger that exposed it, and check the neighboring behavior the fix could break. The implementer saying "fixed" is not a recheck.
 - Reopen a closed finding on new evidence, or when a later push touches the fixed lines.
 - A rejected finding returns only with new evidence.
-- Defer only what falls outside this PR slice's scope; fix the rest here. A deferral needs the issue link, and without one the finding stays open. Open the issue with the host CLI (`gh issue create`) when the autonomy contract's Open issues field authorizes it. Opening PRs does not authorize opening issues. Otherwise ask the user, and keep the finding open until the issue exists.
+- Fix every blocking finding here. Defer a should-fix or a nit when it is worth doing later. A deferral needs the issue link, and without one the finding stays listed as open, which does not hold the verdict. Open the issue with the host CLI (`gh issue create`) when the autonomy contract's Open issues field authorizes it. Opening PRs does not authorize opening issues. Otherwise ask the user, and keep the finding open until the issue exists.
 - Say who rechecked a finding. A recheck in the implementer's own context is labeled self-review.
 - Never lower the bar because the loop is taking long.
 
@@ -204,12 +205,10 @@ The review recommends human review, and the PR becomes `human`. Surviving three 
 - Use the strongest model the host offers for the `architecture`, `security` and `intent` lenses, which carry the most reasoning. The host's default model serves `conventions` and `efficiency`.
 - A diff too large for one reviewer to read in full is a slicing problem. Say so in the review and recommend splitting the PR. When it cannot be split, split each lens by directory and merge the results during synthesis.
 
-## Example: one ownership check across three rounds
+## Example: one ownership check across two rounds
 
 **Round 1, full, at `a1b2c3d`.** The security lens finds that `PATCH /orders/:id` loads the order by ID and updates it without checking its owner. The evidence is a second-principal request against a local run: user B sends `PATCH /orders/<A's order ID>`, gets 200, and A's order changes. The intent lens reports the same defect through AC4, "only the owner can edit an order". Synthesis keeps one finding, F1, owned by security and `blocking`. The verdict is REQUEST CHANGES.
 
-**Round 2, delta, at `e4f5a6b`.** The fix adds the ownership predicate and a test that B's request returns 404. Security and intent rerun. Security reads the handler: the predicate sits in the query that loads the order, before any write, and rerunning B's request returns 404 with A's order unchanged. F1 is closed at `e4f5a6b`. Intent notices that the new test asserts only the status code: a handler that writes first and rejects afterwards would pass it. That is F2, `should-fix`: assert that A's order is unchanged after B's request. The verdict is REQUEST CHANGES.
-
-**Round 3, delta, at `c7d8e9f`.** The test now reads A's order after B's request. Intent removes the predicate in a scratch copy, sees the test fail for the right reason, and discards the copy. F2 is closed. The verdict is APPROVE at `c7d8e9f`.
+**Round 2, delta, at `e4f5a6b`.** The fix adds the ownership predicate and a test that B's request returns 404. Security and intent rerun. Security reads the handler: the predicate sits in the query that loads the order, before any write, and rerunning B's request returns 404 with A's order unchanged. F1 is closed at `e4f5a6b`. Intent notices that the new test asserts only the status code: a handler that writes first and rejects afterwards would pass it. That is F2, `should-fix`: assert that A's order is unchanged after B's request. The behavior was observed to be right in this round, so F2 names a weak test and no defect. The verdict is APPROVE at `e4f5a6b`, with F2 listed as open and no third round. Had the handler written before it rejected, F2 would be a defect and `blocking`.
 
 **A later PR slice** adds `POST /orders/bulk-update`. Its security lens repeats the second-principal request against the new path. F1's test passing does not show that every path to an order checks ownership.

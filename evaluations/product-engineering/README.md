@@ -50,8 +50,8 @@ flowchart TD
     Verify -- "every AC pass, or blocked (human eye)" --> QuickFix{"Quick-fix track?"}
     QuickFix -- "no" --> Quick["7 reviewing-code-changes, quick: one fresh-context intent reviewer"]
     QuickFix -- "yes: no quick review" --> Open
-    Quick -- "blocking or should-fix" --> Impl
-    Quick -- "no open findings" --> Open["8 shipping-pull-requests: push, open the PR with the verification report, categorize from the diff"]
+    Quick -- "blocking" --> Impl
+    Quick -- "no blocking finding open" --> Open["8 shipping-pull-requests: push, open the PR with the verification report, categorize from the diff"]
     Open --> Full["9 reviewing-code-changes, full: the lenses the diff needs, in parallel; a comment review pinned to the head SHA"]
     Full -- "REQUEST CHANGES" --> Fix["implementing-plans fixes by finding ID; re-verify, push, recompute the category"]
     Fix --> Delta["Delta review: the affected lenses plus intent"]

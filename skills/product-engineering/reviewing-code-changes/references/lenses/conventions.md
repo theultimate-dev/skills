@@ -58,8 +58,8 @@ For each changed construct, ask two questions: does the language or library offe
 
 | Severity | Conventions examples |
 |---|---|
-| `blocking` | A check the CI enforces fails: lint, format or type check. A written rule marked mandatory whose breach breaks something, such as a hand-edited generated file the next generation overwrites. An idiom mistake that causes a confirmed defect on an acceptance-criterion path takes that defect's severity. |
-| `should-fix` | A written rule broken. A new suppression without justification. A deprecated API with a supported replacement. An idiom mistake with a concrete downside: a resource leak, a swallowed error, a lost type check. |
+| `blocking` | A check the CI enforces fails: lint, format or type check. A written rule the project marks mandatory, such as never editing a generated file. An idiom mistake that causes a confirmed defect on any path takes that defect's severity. |
+| `should-fix` | A broken written rule that is not marked mandatory. A new suppression without justification. A deprecated API with a supported replacement. An idiom mistake with a concrete downside: a resource leak, a swallowed error, a lost type check. |
 | `nit` | An idiom improvement with no defect. A name the rules allow but the neighbors do not use. |
 
 A confirmed defect in changed code is never a nit.

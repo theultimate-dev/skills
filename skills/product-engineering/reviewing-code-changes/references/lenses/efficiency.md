@@ -38,7 +38,7 @@ Find where the changed code will cost materially more time, memory, queries, net
 
 | Severity | Efficiency examples |
 |---|---|
-| `blocking` | Breaks a stated budget or acceptance criterion at the expected scale. Unbounded memory, results or queries on a path whose data will grow. An N+1 on a list endpoint at hundreds of items or more. |
+| `blocking` | Breaks a stated budget or acceptance criterion at the expected scale. A hang or a timeout that a user can trigger. Unbounded memory, results or queries on a path whose data will grow. An N+1 on a list endpoint at hundreds of items or more. |
 | `should-fix` | A material cost at the expected scale that no stated budget covers yet. |
 | `nit` | A real but small cost with a trivial, local fix. Drop anything smaller. |
 

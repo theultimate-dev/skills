@@ -55,8 +55,8 @@ You are the only reviewer before the PR opens. Stay with this lens. Also report 
 
 | Severity | Intent examples |
 |---|---|
-| `blocking` | An in-scope AC not implemented, or broken. A confirmed defect on an AC path: a wrong result, a crash, data loss, a lost write. A test that asserts the wrong behavior. An in-scope AC with no observed check that still holds for this head. A claim in the verification report that the code contradicts. A behavior change outside the spec. |
-| `should-fix` | A confirmed defect on an edge path outside the ACs. A changed branch with no test where the project tests such branches. A weak test that a named wrong implementation passes. An unrelated refactor mixed into the PR. |
+| `blocking` | An in-scope AC not implemented, or broken. A confirmed defect on any path the change ships, edge paths included: a wrong result, a crash, a hang, data loss, a lost write. A test that asserts the wrong behavior. An in-scope AC with no observed check that still holds for this head. A claim in the verification report that the code contradicts. A behavior change outside the spec. |
+| `should-fix` | A changed branch with no test where the project tests such branches. A weak test that a named wrong implementation passes. An unrelated refactor mixed into the PR. |
 | `nit` | A test name, a clearer assertion message, a tighter fixture. |
 
 A confirmed defect in changed code is never a nit.
