@@ -8,7 +8,7 @@
   },
   "metadata": {
     "description": "The Ultimate Dev skills catalog",
-    "version": "0.6.4"
+    "version": "0.6.5"
   },
   "plugins": [
     {
@@ -92,7 +92,7 @@
     {
       "name": "product-engineering",
       "description": "One implementation loop from a work item to merged pull requests: you are interviewed, pick an approach, agree the verification method and approve the roadmap; the agent then implements, verifies in the running app, reviews with five parallel lenses, and merges the PRs it may merge.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": "./",
       "strict": false,
       "license": "MIT",
