@@ -8,6 +8,8 @@ Releases are tagged `product-engineering--vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-30
+
 ### Changed
 
 - Reviews now decide what blocks by its effect. Any confirmed defect that gives a wrong result, opens a security hole, loses or exposes data, crashes or hangs is `blocking`, also on an edge path that no acceptance criterion covers. So is breaking a project rule marked mandatory. Before, many of these were rated `should-fix`.
@@ -68,7 +70,8 @@ Releases are tagged `product-engineering--vX.Y.Z`.
   - `reviewing-code-changes` runs a quick intent review before the PR and a five-lens review (architecture, security, conventions and idioms, efficiency, intent) on it.
   - `shipping-pull-requests` opens one PR per slice, marks it for human or agent review, and merges agent-reviewed PRs only when checks pass on the reviewed head and you authorized it.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.3.0...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.4.0...HEAD
+[0.4.0]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.3.0...product-engineering--v0.4.0
 [0.3.0]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.2.1...product-engineering--v0.3.0
 [0.2.1]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.2.0...product-engineering--v0.2.1
 [0.2.0]: https://github.com/theultimate-dev/skills/compare/product-engineering--v0.1.0...product-engineering--v0.2.0

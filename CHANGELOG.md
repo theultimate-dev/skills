@@ -18,6 +18,13 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-30
+
+### Changed
+
+- Plugins released with this version:
+  - `product-engineering` [0.4.0](https://github.com/theultimate-dev/skills/releases/tag/product-engineering--v0.4.0): reviews decide what blocks a pull request by its effect, so a confirmed defect such as a wrong result, a security hole, lost data or a hang always blocks, on edge paths too, and smaller findings no longer cost another review round.
+
 ## [0.6.4] - 2026-12-25
 
 ### Changed
@@ -255,7 +262,8 @@ Marketplace releases are tagged `vX.Y.Z`. Every plugin release is also a marketp
 - Published releases are immutable: their archives, `checksums.txt` and tag cannot change after publication.
 - The CI and release workflows run `actions/checkout` pinned to a full commit SHA, and Dependabot proposes updates to it weekly.
 
-[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.4...HEAD
+[Unreleased]: https://github.com/theultimate-dev/skills/compare/v0.6.5...HEAD
+[0.6.5]: https://github.com/theultimate-dev/skills/compare/v0.6.4...v0.6.5
 [0.6.4]: https://github.com/theultimate-dev/skills/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/theultimate-dev/skills/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/theultimate-dev/skills/compare/v0.6.1...v0.6.2
