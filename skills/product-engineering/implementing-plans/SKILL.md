@@ -84,7 +84,7 @@ A repair starts from evidence someone else produced. Stay on the slice's branch 
 | Changes requested by a human reviewer | Review comments on the PR, read with the CLI of the host in the git remote (`gh`; the GitLab or other equivalent applies) | Treat each comment as a finding; confirm it before changing code |
 
 - Reference the finding ID in the commit: `F1`, `F2`, … from a full review, `Q1`, `Q2`, … from a quick review. Use a trailer, for example `Refs: F3`.
-- Fix every confirmed `blocking` finding. Fix each `should-fix` or defer it to a tracked issue with the reason. A `nit` is optional.
+- Fix every confirmed `blocking` finding. Fix a `should-fix` in the same repair when the fix is small and stays in this slice's scope; otherwise leave it listed, or defer it to a tracked issue. A `nit` is optional.
 - Add a test that fails without the fix, unless the finding concerns naming, comments, or documentation.
 - Dispute a finding only with counterevidence: a spec line, a reproduction, a test run. Reply on the finding with it and leave the finding open.
 - Never weaken an assertion, delete a meaningful test, or change an AC to match an accidental result. A changed expectation needs an agreed requirement change or a demonstrated test error.

@@ -85,7 +85,7 @@ A `blocked` row is not a defect in your code. Fix the cause of the block when th
 4. When it is not confirmed, reply on the finding with counterevidence: the test run, the spec line, or the code path that makes the trigger unreachable. Leave the finding open. Opinion is not counterevidence. When you cannot reproduce the finding, ask the reviewer for a reproduction.
 5. Return the finding ID, the fixing commit, the regression test, and the ACs whose evidence the fix invalidated.
 
-Work in severity order, and fix every confirmed `blocking` finding. A `should-fix` is fixed, or deferred to a tracked issue with a reason. A fix can reopen another finding or change an AC's result, so rerun the targeted checks for everything the fix touched.
+Work in severity order, and fix every confirmed `blocking` finding. Fix a `should-fix` in the same repair when the fix is small and stays in this slice's scope; otherwise leave it listed, or defer it to a tracked issue. A fix can reopen another finding or change an AC's result, so rerun the targeted checks for everything the fix touched.
 
 A changed test expectation needs an agreed requirement change or a demonstrated test error. "The implementation now returns this" is never the reason.
 

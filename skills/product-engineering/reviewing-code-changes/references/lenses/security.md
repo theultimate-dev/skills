@@ -47,8 +47,8 @@ Map the trust boundaries first. For each entry point, write down who controls th
 
 | Severity | Security examples |
 |---|---|
-| `blocking` | A confirmed vulnerability that an untrusted or lower-privileged party can reach: injection, missing or late authorization, an auth bypass, SSRF to internal addresses, path traversal. A committed secret. Sensitive data exposed to the wrong party. TLS verification disabled in shipped code. A dependency with a known exploitable advisory on a path the change uses. |
-| `should-fix` | A defense-in-depth gap with a plausible but undemonstrated path. PII or tokens in logs. Missing cookie flags or security headers on a new route. Weak cryptography for a non-secret purpose. |
+| `blocking` | A confirmed vulnerability that an untrusted or lower-privileged party can reach: injection, missing or late authorization, an auth bypass, SSRF to internal addresses, path traversal. A committed secret. Sensitive data exposed to the wrong party, tokens or personal data in logs included. TLS verification disabled in shipped code. A dependency with a known exploitable advisory on a path the change uses. |
+| `should-fix` | A defense-in-depth gap with a plausible but undemonstrated path. Missing cookie flags or security headers on a new route. Weak cryptography for a non-secret purpose. |
 | `nit` | Hardening with no reachable path. |
 
 A confirmed defect in changed code is never a nit. A committed secret stays in the git history after a fix commit: say so in the finding and recommend rotating it, because removing it from the branch is not enough.

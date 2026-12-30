@@ -8,6 +8,11 @@ Releases are tagged `product-engineering--vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed
+
+- Reviews now decide what blocks by its effect. Any confirmed defect that gives a wrong result, opens a security hole, loses or exposes data, crashes or hangs is `blocking`, also on an edge path that no acceptance criterion covers. So is breaking a project rule marked mandatory. Before, many of these were rated `should-fix`.
+- A `should-fix` finding no longer holds the verdict at REQUEST CHANGES or starts another review round. It is fixed along with a blocking finding when a repair runs anyway, and otherwise listed in the review or deferred to an issue. Expect fewer review rounds, and read the open should-fix findings in the review when you want them done.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
